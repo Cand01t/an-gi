@@ -1,5 +1,5 @@
 /* Lưu sẵn giao diện để app mở nhanh; dữ liệu luôn lấy từ Google Sheet. */
-var KHO='quanan-v3';
+var KHO='quanan-v4';
 var VO=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(KHO).then(function(c){return c.addAll(VO)}));self.skipWaiting()});
 // Cùng địa chỉ github.io với app chi tiêu nên chỉ xóa kho của riêng app này.

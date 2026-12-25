@@ -3,33 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5b36c9">
+<meta name="theme-color" content="#9277f5">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Ăn Zì</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,800;1,800&display=swap" rel="stylesheet">
 <style>
-:root{--nen:#f7f4fd;--mat:#fff;--chu:#21143d;--mo:#6a5f80;--vien:#e0d8ef;--tim:#5b36c9;--tim-nhat:#ece5ff;--nhan:#9277f5;--do:#b3321f}
-@media(prefers-color-scheme:dark){:root{--nen:#0d0a15;--mat:#171226;--chu:#ebe5f7;--mo:#a398b8;--vien:#2e2546;--tim:#b8a2ff;--tim-nhat:#2a1f4b;--nhan:#9277f5;--do:#ff9a86}}
+:root{--nen:#f8f6ff;--mat:#fff;--chu:#26124f;--mo:#6a5f80;--vien:#e0d8ef;--tim:#26124f;--tim-nhat:#e4ddfd;--vien-chon:#9277f5;--nhan:#9277f5;--do:#b3321f}
+@media(prefers-color-scheme:dark){:root{--nen:#0d0a15;--mat:#171226;--chu:#ebe5f7;--mo:#a398b8;--vien:#2e2546;--tim:#9277f5;--tim-nhat:#26124f;--vien-chon:#9277f5;--nhan:#9277f5;--do:#ff9a86}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--nen);color:var(--chu);font:400 16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:88px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--nhan);outline-offset:2px}
+:focus-visible{outline:3px solid var(--tim);outline-offset:2px}
 .khung{max-width:680px;margin:0 auto;padding:0 16px}
-header{background:#5b36c9;color:#fff;padding:18px 0 16px}
+header{background:#9277f5;color:#26124f;padding:18px 0 16px}
 h1{font-size:32px;line-height:1.15;font-style:italic;font-weight:800;margin:0 0 12px;letter-spacing:-.02em}
 .vitri{display:flex;gap:8px}
 .vitri input{flex:1;min-width:0;border:0;border-radius:10px;padding:0 14px;height:46px;background:#fff;color:#21143d}
-.vitri button{border:0;border-radius:10px;height:46px;padding:0 14px;background:#e6dcff;color:#26124f;font-weight:600;white-space:nowrap}
-#noi{margin:8px 0 0;font-size:14px;min-height:20px;color:#e6dcff}
+.vitri button{border:0;border-radius:10px;height:46px;padding:0 14px;background:#26124f;color:#fff;font-weight:600;white-space:nowrap}
+#noi{margin:8px 0 0;font-size:14px;min-height:20px;color:#26124f}
 .thanh{position:sticky;top:0;z-index:5;background:var(--nen);border-bottom:1px solid var(--vien);padding:10px 0}
 .thanh .hang{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .thanh .hang::-webkit-scrollbar{display:none}
 #tim{width:100%;height:44px;border:1px solid var(--vien);border-radius:10px;padding:0 14px;background:var(--mat);margin-bottom:8px}
 select.loc,.loc{flex:none;height:42px;border:1px solid var(--vien);border-radius:10px;background:var(--mat);padding:0 12px;max-width:190px;field-sizing:content}
-.loc.bat{background:var(--tim-nhat);border-color:var(--tim);font-weight:600}
+.loc.bat{background:var(--tim-nhat);border-color:var(--vien-chon);font-weight:600}
 .dem{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 4px;color:var(--mo);font-size:14px}
 .dem button{border:0;background:none;color:var(--tim);font-weight:600;min-height:40px;padding:0}
 #ds{list-style:none;margin:0;padding:0}
@@ -44,7 +44,7 @@ select.loc,.loc{flex:none;height:42px;border:1px solid var(--vien);border-radius
 .day{position:fixed;left:0;right:0;bottom:0;background:var(--mat);border-top:1px solid var(--vien);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 .day .khung{display:flex;gap:10px}
 .nut{flex:1;height:48px;border-radius:12px;border:1px solid var(--vien);background:var(--mat);font-weight:600}
-.chinh{background:#5b36c9;border-color:#5b36c9;color:#fff}
+.chinh{background:#9277f5;border-color:#9277f5;color:#26124f}
 dialog{border:0;padding:0;background:var(--mat);color:var(--chu);width:min(100%,560px);max-width:none;max-height:90dvh;margin:auto auto 0;border-radius:18px 18px 0 0}
 @media(min-width:640px){dialog{margin:auto;border-radius:18px}}
 dialog::backdrop{background:rgba(20,10,42,.6)}
@@ -59,21 +59,22 @@ fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;font-size:14p
 .the label{position:relative}
 .the input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .the span{display:block;border:1px solid var(--vien);border-radius:9px;padding:8px 12px;font-size:15px}
-.the input:checked+span{background:var(--tim-nhat);border-color:var(--tim);font-weight:600}
+.the input:checked+span{background:var(--tim-nhat);border-color:var(--vien-chon);font-weight:600}
 .the input:focus-visible+span{outline:3px solid var(--nhan)}
-.tick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}.tick input{width:22px;height:22px;accent-color:#5b36c9}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}.tick input{width:22px;height:22px;accent-color:#9277f5}
 .cuoi{display:flex;gap:10px;margin-top:18px}
 a.nut{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .bao{background:var(--tim-nhat);color:var(--chu)!important;border-radius:10px;padding:10px 12px}
-#cua{position:fixed;inset:0;z-index:50;background:#5b36c9;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#cua{position:fixed;inset:0;z-index:50;background:#9277f5;color:#26124f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+h1 span,#cua strong span{color:#fff}
 #cua strong{font-size:40px;font-style:italic;font-weight:800}
 .loi{color:var(--do)!important;font-weight:600}
 </style>
 </head>
 <body>
-<div id="cua" hidden><strong>Ăn Zì</strong><span>Đăng nhập Google để mở danh sách.</span><div id="nutGG"></div></div>
+<div id="cua" hidden><img src="icon-512.png" alt="" width="132" height="132"><strong>Ăn <span>Zì</span></strong><span>Đăng nhập Google để mở danh sách.</span><div id="nutGG"></div></div>
 <header><div class="khung">
-  <h1>Ăn Zì</h1>
+  <h1>Ăn <span>Zì</span></h1>
   <form class="vitri" id="fvt"><input id="dc" aria-label="Địa chỉ của bạn" placeholder="Gõ địa chỉ, rồi Enter" autocomplete="street-address"><button type="button" id="gps">Chỗ tôi đứng</button></form>
   <p id="noi" role="status">Chọn vị trí để xếp quán gần nhất lên đầu.</p>
 </div></header>
