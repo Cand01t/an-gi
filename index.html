@@ -28,7 +28,6 @@ header .top{display:flex;align-items:center;justify-content:space-between;max-wi
 header h1{font:italic 800 17px/1.1 var(--sans);letter-spacing:-.01em;margin:0}
 #moi{border:0;border-radius:999px;background:rgba(38,18,79,.12);color:#26124f;padding:6px 12px;font:600 13px/15px var(--sans)}
 #noiTim{max-width:480px;margin:12px auto 0}
-#noiTim label{display:block;font-size:13px;margin-bottom:6px;opacity:.85}
 #noiTim .note{background:#fff;border-color:#fff;color:#26124f}
 #noiTim .save{background:#26124f;border:0;color:#fff;padding:15px;margin-top:10px}
 #noiTim .save:active{background:#3a1f73}
@@ -110,8 +109,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
 
 <header><div class="top"><h1>Ăn Zì</h1><button id="moi" type="button">Làm mới</button></div>
   <div id="noiTim">
-    <label for="tKhu">Tìm quán ở đâu?</label>
-    <select class="note" id="tKhu"></select>
+    <select class="note" id="tKhu" aria-label="Chọn quận để tìm quán"></select>
     <button class="save" id="gps">Gần chỗ tôi</button>
     <form class="row" id="fDc" hidden><input class="note" id="dc" aria-label="Địa chỉ của bạn" placeholder="Gõ địa chỉ của bạn" autocomplete="street-address"><button class="dbtn">Tìm</button></form>
     <p class="sub" id="noi" role="status">Chọn một quận hoặc bấm “Gần chỗ tôi” để xem quán.</p>
