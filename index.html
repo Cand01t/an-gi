@@ -58,10 +58,11 @@ textarea.note{display:block;line-height:1.45;resize:vertical}
 .ds{list-style:none;margin:6px 0 -14px;padding:0}
 .ds li{border-top:1px dashed var(--line)}
 .ds li:first-child{border-top:0}
-.q{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;text-align:left;border:0;background:none;padding:14px 0}
-.q b{font:600 14.5px/1.4 var(--sans);overflow-wrap:anywhere}
+.q{display:grid;grid-template-columns:44px 1fr auto;gap:0 12px;align-items:start;width:100%;text-align:left;border:0;background:none;padding:14px 0}
+.q i{grid-row:1/span 3;width:44px;height:44px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font:normal 24px/1 'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif}
+.q b{font:600 14.5px/1.4 var(--sans);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .q .xa{font:600 14.5px/1.4 var(--sans);white-space:nowrap}
-.q small{font:500 12px/1.45 var(--sans);color:var(--mute);margin-top:3px;grid-column:1/-1}
+.q small{font:500 12px/1.45 var(--sans);color:var(--mute);margin-top:3px;grid-column:2/-1}
 .trong{padding:14px 0;color:var(--mute);font-size:13px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(2,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar button{height:62px;border:0;border-top:3px solid transparent;background:none;color:var(--mute);font:600 11px var(--sans);padding:1px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:color .15s}
@@ -156,7 +157,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.15.0</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.16.0</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -273,8 +274,20 @@ function locTheo(p,loai,goc){
   });
   return hop();
 }
+// Hình nhỏ theo loại món. Xét từ trên xuống; loại món tự thêm cũng được nhận theo từ khóa.
+var HINH=[[/^mi y\b|\bpasta\b|\bspaghetti\b/,'🍝'],[/\bbanh mi\b|\bsandwich\b/,'🥖'],[/\bbanh xeo\b|\bbanh khot\b/,'🥞'],[/\bbanh uot\b|\bbanh cuon\b/,'🌯'],[/\bbanh canh\b|\bchao\b|\bsup\b|\bsoup\b/,'🥣'],[/^pho\b/,'🍲'],[/\bbun\b|\bhu tieu\b|^mi\b|\bmien\b|\bramen\b|\budon\b/,'🍜'],
+  [/\bcom tron\b|\bbibimbap\b/,'🍲'],[/\bca ri\b|\bcurry\b/,'🍛'],[/^com\b/,'🍚'],[/\bxoi\b/,'🍙'],[/\blau\b|\bhotpot\b/,'🫕'],[/\bnuong\b|\bbbq\b/,'🍖'],[/\bsushi\b|\bsashimi\b/,'🍣'],[/\bdim ?sum\b|\bha cao\b|\bsui cao\b|\bmandu\b/,'🥟'],[/\bpizza\b/,'🍕'],[/\bburger\b/,'🍔'],[/\btaco\b|\bburrito\b/,'🌮'],
+  [/\bgoi\b|\bsalad\b/,'🥗'],[/\ban vat\b/,'🍢'],[/\bchay\b/,'🥬'],[/\bche\b|\btrang mieng\b|\bkem\b/,'🍧'],[/\bnhau\b|\bbia\b|\bbar\b/,'🍻'],[/\bca phe\b|\bcafe\b|\bcoffee\b/,'☕'],[/\btra sua\b|^tra\b/,'🧋'],[/\bbanh\b/,'🍰'],
+  [/\bcua\b|\bghe\b/,'🦀'],[/\btom\b/,'🦐'],[/\boc\b|\bhai san\b/,'🐚'],[/\bbo\b|\bsteak\b/,'🥩'],[/\bga\b/,'🍗'],[/\bvit\b/,'🦆'],[/\bheo\b/,'🥓'],[/^ca\b/,'🐟'],[/\btrung\b/,'🍳']];
+// Quán nhiều món thì lấy ngẫu nhiên một món, nhưng cố định theo quán để hình không nhảy mỗi lần vẽ lại.
+function hinh(q){
+  var m=mon(q);if(!m.length)return '🍽️';
+  var n=0,c=String(q.pid||q.ten);for(var i=0;i<c.length;i++)n=(n*31+c.charCodeAt(i))>>>0;
+  var t=kd(m[(n>>>8)%m.length]),h=HINH.find(function(x){return x[0].test(t)});return h?h[1]:'🍽️';
+}
 function dong(q,k){
   var li=tao('li'),b=tao('button','q');
+  var h=tao('i','',hinh(q));h.setAttribute('aria-hidden','true');b.appendChild(h);
   b.appendChild(tao('b','',q.ten));b.appendChild(tao('span','xa',chuKm(k)));
   b.appendChild(tao('small','',[q.nen,mon(q).join(', '),q.gia?'Giá '+q.gia.toLowerCase():''].filter(Boolean).join(' · ')||'Chưa có nhãn món'));
   var s=[q.khu,q.phuong,coVt(q)?'':'Chưa có vị trí',+q.diem?q.diem+' sao':'',q.daDi?'Đã đi':''].filter(Boolean).join(' · ');
