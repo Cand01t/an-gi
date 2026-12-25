@@ -157,7 +157,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.16.0</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.17.0</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -275,15 +275,17 @@ function locTheo(p,loai,goc){
   return hop();
 }
 // Hình nhỏ theo loại món. Xét từ trên xuống; loại món tự thêm cũng được nhận theo từ khóa.
-var HINH=[[/^mi y\b|\bpasta\b|\bspaghetti\b/,'🍝'],[/\bbanh mi\b|\bsandwich\b/,'🥖'],[/\bbanh xeo\b|\bbanh khot\b/,'🥞'],[/\bbanh uot\b|\bbanh cuon\b/,'🌯'],[/\bbanh canh\b|\bchao\b|\bsup\b|\bsoup\b/,'🥣'],[/^pho\b/,'🍲'],[/\bbun\b|\bhu tieu\b|^mi\b|\bmien\b|\bramen\b|\budon\b/,'🍜'],
-  [/\bcom tron\b|\bbibimbap\b/,'🍲'],[/\bca ri\b|\bcurry\b/,'🍛'],[/^com\b/,'🍚'],[/\bxoi\b/,'🍙'],[/\blau\b|\bhotpot\b/,'🫕'],[/\bnuong\b|\bbbq\b/,'🍖'],[/\bsushi\b|\bsashimi\b/,'🍣'],[/\bdim ?sum\b|\bha cao\b|\bsui cao\b|\bmandu\b/,'🥟'],[/\bpizza\b/,'🍕'],[/\bburger\b/,'🍔'],[/\btaco\b|\bburrito\b/,'🌮'],
-  [/\bgoi\b|\bsalad\b/,'🥗'],[/\ban vat\b/,'🍢'],[/\bchay\b/,'🥬'],[/\bche\b|\btrang mieng\b|\bkem\b/,'🍧'],[/\bnhau\b|\bbia\b|\bbar\b/,'🍻'],[/\bca phe\b|\bcafe\b|\bcoffee\b/,'☕'],[/\btra sua\b|^tra\b/,'🧋'],[/\bbanh\b/,'🍰'],
-  [/\bcua\b|\bghe\b/,'🦀'],[/\btom\b/,'🦐'],[/\boc\b|\bhai san\b/,'🐚'],[/\bbo\b|\bsteak\b/,'🥩'],[/\bga\b/,'🍗'],[/\bvit\b/,'🦆'],[/\bheo\b/,'🥓'],[/^ca\b/,'🐟'],[/\btrung\b/,'🍳']];
-// Quán nhiều món thì lấy ngẫu nhiên một món, nhưng cố định theo quán để hình không nhảy mỗi lần vẽ lại.
+var HINH=[[/^mi y\b|\bpasta\b|\bspaghetti\b/,'🍝',2],[/\bbanh mi\b|\bsandwich\b/,'🥖',2],[/\bbanh xeo\b|\bbanh khot\b/,'🥞',2],[/\bbanh uot\b|\bbanh cuon\b/,'🌯',2],[/\bbanh canh\b|\bchao\b|\bsup\b|\bsoup\b/,'🥣',2],[/^pho\b/,'🍲',2],[/\bbun\b|\bhu tieu\b|^mi\b|\bmien\b|\bramen\b|\budon\b/,'🍜',2],
+  [/\bcom tron\b|\bbibimbap\b/,'🍲',2],[/\bca ri\b|\bcurry\b/,'🍛',3],[/^com\b/,'🍚',2],[/\bxoi\b/,'🍙',2],[/\blau\b|\bhotpot\b/,'🫕',1],[/\bnuong\b|\bbbq\b/,'🍖',3],[/\bsushi\b|\bsashimi\b/,'🍣',2],[/\bdim ?sum\b|\bha cao\b|\bsui cao\b|\bmandu\b/,'🥟',2],[/\bpizza\b/,'🍕',2],[/\bburger\b/,'🍔',2],[/\btaco\b|\bburrito\b/,'🌮',2],
+  [/\bgoi\b|\bsalad\b/,'🥗',4],[/\ban vat\b/,'🍢',4],[/\bchay\b/,'🥬',1],[/\bche\b|\btrang mieng\b|\bkem\b/,'🍧',4],[/\bnhau\b|\bbia\b|\bbar\b/,'🍻',1],[/\bca phe\b|\bcafe\b|\bcoffee\b/,'☕',4],[/\btra sua\b|^tra\b/,'🧋',4],[/\bbanh\b/,'🍰',4],
+  [/\bcua\b|\bghe\b/,'🦀',3],[/\btom\b/,'🦐',3],[/\boc\b|\bhai san\b/,'🐚',3],[/\bbo\b|\bsteak\b/,'🥩',3],[/\bga\b/,'🍗',3],[/\bvit\b/,'🦆',3],[/\bheo\b/,'🥓',3],[/^ca\b/,'🐟',3],[/\btrung\b/,'🍳',3]];
+// Số cuối là thứ tự ưu tiên: 1 tính chất quán, 2 món có tinh bột, 3 món có đạm, 4 món khác.
+// Cùng mức thì lấy ngẫu nhiên, nhưng cố định theo quán để hình không nhảy mỗi lần vẽ lại.
 function hinh(q){
-  var m=mon(q);if(!m.length)return '🍽️';
-  var n=0,c=String(q.pid||q.ten);for(var i=0;i<c.length;i++)n=(n*31+c.charCodeAt(i))>>>0;
-  var t=kd(m[(n>>>8)%m.length]),h=HINH.find(function(x){return x[0].test(t)});return h?h[1]:'🍽️';
+  var m=mon(q).map(function(x){var t=kd(x);return HINH.find(function(h){return h[0].test(t)})}).filter(Boolean);if(!m.length)return '🍽️';
+  var c=String(q.pid||q.ten),n=0,nho=Math.min.apply(null,m.map(function(h){return h[2]}));
+  m=m.filter(function(h){return h[2]===nho});for(var i=0;i<c.length;i++)n=(n*31+c.charCodeAt(i))>>>0;
+  return m[(n>>>8)%m.length][1];
 }
 function dong(q,k){
   var li=tao('li'),b=tao('button','q');
