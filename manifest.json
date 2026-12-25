@@ -1,14 +1,14 @@
 {
-  "name": "Quán của tôi",
-  "short_name": "Quán ăn",
+  "name": "Ăn Zì",
+  "short_name": "Ăn Zì",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "vi",
-  "background_color": "#0b5d44",
-  "theme_color": "#0b5d44",
+  "background_color": "#9277f5",
+  "theme_color": "#9277f5",
   "icons": [
     {
       "src": "icon-192.png",
