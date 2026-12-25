@@ -157,7 +157,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.20.0</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.20.1</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -382,17 +382,23 @@ function veSao(h,n,bam){
   h.textContent='';for(var i=1;i<=5;i++)(function(i){var b=tao('button',i<=n?'on':'');b.type='button';b.innerHTML=SAO;b.setAttribute('aria-label',i+' sao');b.setAttribute('aria-pressed',i<=n);b.onclick=function(){bam(i)};h.appendChild(b)})(i);
 }
 // Mỗi mục một dòng; chạm vào thì mở hộp sửa của mục đó.
-// Tên đường lấy từ địa chỉ: bỏ mã vị trí, số nhà, chữ "Đường" thừa. Không đọc ra được thì trả về rỗng.
+// Tên đường đọc từ cột Địa chỉ trong sheet. Google ghi nhiều kiểu nên thử lần lượt; không đọc ra được thì trả về rỗng.
 function tenDuong(q){
-  var SO=/^(?:(?:số|hẻm|ngõ|kiệt|lô)\s+)*[a-z]{0,2}\d+[a-z]{0,2}(?:\s*[\/\-–.]\s*[a-z]{0,2}\d*[a-z]{0,2})*(?:\s*bis)?\s+(?!tháng\b)/i,
-    p=String(q.diaChi||'').normalize('NFC').split(',').map(function(x){return x.trim()}).filter(function(x){return x&&!/^(việt nam|vietnam)$/i.test(x)&&!/^[0-9A-Z]{4,}\+[0-9A-Z]{2,}/.test(x)});
-  var dau=p[0],n=p.length;
-  var bo=[q.khu,q.phuong,String(q.phuong||'').replace(/^(phường|xã|thị trấn)\s+/i,'')].filter(Boolean).map(kd);
-  p=p.filter(function(x){return bo.indexOf(kd(x))<0&&!/^(phường|xã|quận|huyện|thị trấn|thành phố|p\.|q\.|tp\.?)\s*/i.test(x)});
-  var x=p.find(function(x){return SO.test(x)&&!/^(tầng|lầu)/i.test(x)});
-  if(!x&&p[0]===dau&&n>2&&!/^(tầng|lầu)/i.test(dau))x=dau;   // không có số nhà: chỉ tin phần đầu khi phía sau còn phường và thành phố
-  if(!x)return '';
-  return x.replace(SO,'').replace(/^(?:đường|đ\.)\s*(.*)$/i,function(a,t){return /^(số\s*)?\d|^[a-z]{1,2}\d+$/i.test(t)?'Đường '+t:t}).trim();
+  var ma='(?:[a-z]{0,3}\\d+[a-z0-9]*|[a-z]{1,2}(?=\\/\\d))',nha='(?:(?:số|hẻm|ngõ|kiệt|lô)\\s+)*'+ma+'(?:\\s*[\\/\\-–.]\\s*[a-z]{0,3}\\d*[a-z0-9]*)*(?:\\s*bis)?(?:\\s+[a-z]-[a-z])?',
+    SO=new RegExp('^'+nha+'\\s+(?!tháng(?:\\s|$))','i'),CHISO=new RegExp('^'+nha+'$','i'),CAP=/^(phường|xã|quận|huyện|thị trấn|thành phố|ward|p\.|q\.|tp\.?)(\s|\d|$)/i,LAU=/^(tầng|lầu)\s/i,TOA=/^(lô|block|chung cư)\s/i,
+    p=String(q.diaChi||'').normalize('NFC').split(',').map(function(x){return x.trim()}).filter(function(x){return x&&!/^(việt nam|vietnam)$/i.test(x)&&!/^[0-9A-Z]{4,}\+[0-9A-Z]{2,}/.test(x)}),
+    diaBan=[q.khu,q.phuong,String(q.phuong||'').replace(/^(phường|xã|thị trấn)\s+/i,'')].filter(Boolean).map(kd),i,m,t;
+  var la=function(x){return diaBan.indexOf(kd(x))>=0||CAP.test(x)};
+  // 1. Có ghi rõ "Đ." hoặc "Đường".
+  for(i=0;i<p.length;i++)if((m=p[i].match(/(?:^|\s)(?:đường|đ\.)\s*(.+)$/i)))return /^(số\s*)?\d|^[a-z]{1,2}\d*$/i.test(m[1])?'Đường '+m[1]:m[1];
+  // 2. Kiểu "Đường A/12 Đường B": lấy đường B, trừ khi đó là tên phường.
+  if(p[0]&&(m=p[0].match(/^([^\d\/]+)\/\d\S*\s+(.+)$/))&&!TOA.test(p[0]))return la(m[2])?m[1]:m[2];
+  // 3. Số nhà rồi tới tên đường.
+  for(i=0;i<p.length;i++)if(SO.test(p[i])&&!LAU.test(p[i])){t=p[i].replace(SO,'').trim();if(!CAP.test(t)&&!TOA.test(t)&&!/^số$/i.test(t))return t}
+  // 4. Số nhà đứng riêng, tên đường ở phần kế tiếp.
+  for(i=0;i<p.length-1;i++)if(CHISO.test(p[i])||(SO.test(p[i])&&TOA.test(p[i].replace(SO,''))))return CAP.test(p[i+1])?'':p[i+1];
+  // 5. Không có số nhà: chỉ tin phần đầu khi phía sau còn phường hoặc quận.
+  return p.length&&!la(p[0])&&!LAU.test(p[0])&&(p.length>2||(p[1]&&CAP.test(p[1])))?p[0]:'';
 }
 var MUC=[['nen','Quốc gia'],['gia','Mức giá'],['mon','Loại món ăn'],['khu','Khu vực'],['ghiChu','Ghi chú (món ngon nên gọi)']];
 function veQuan(){
