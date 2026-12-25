@@ -7,154 +7,169 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Ăn Zì</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--nen:#f8f6ff;--mat:#fff;--chu:#26124f;--mo:#6a5f80;--vien:#e0d8ef;--nhat:#e4ddfd;--tim:#9277f5;--sam:#26124f;--do:#b3321f}
-@media(prefers-color-scheme:dark){:root{--nen:#0d0a15;--mat:#171226;--chu:#ebe5f7;--mo:#a398b8;--vien:#2e2546;--nhat:#26124f;--do:#ff9a86}}
-*{box-sizing:border-box}
+/* Số đo, cỡ chữ, bo góc theo app Chi tiêu; màu theo logo Ăn Zì. */
+:root{--bg:#f3f0fb;--bg2:#e4ddfd;--card:#fff;--field:#f7f5fd;--ink:#26124f;--mute:#6a5f80;--line:#e0d8ef;--btn:#9277f5;--btnhi:#a48df8;--btnink:#26124f;--pri:#5a3fc0;--over:#cf4535;--shadow:0 1px 0 rgba(38,18,79,.04),0 6px 18px -8px rgba(38,18,79,.2);--sans:"Be Vietnam Pro",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0a15;--bg2:#1f1540;--card:#171226;--field:#110d1d;--ink:#ebe5f7;--mute:#a398b8;--line:#2e2546;--pri:#b9a6ff;--over:#ff7d6e;--shadow:0 0 0 1px rgba(255,255,255,.02)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:var(--nen);color:var(--chu);font:400 16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--tim);outline-offset:2px}
-.khung{max-width:680px;margin:0 auto;padding:0 16px}
-header{background:var(--tim);color:var(--sam);padding:14px 0 16px}
-header :focus-visible{outline-color:var(--sam)}
-h1{font-size:30px;line-height:1.15;font-style:italic;font-weight:800;margin:0;letter-spacing:-.02em}
-h1 span,#cua strong span{color:#fff}
-.noi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.noi button,.noi select{height:50px;border:0;border-radius:12px;font-weight:600;padding:0 12px;width:100%}
-.noi button{background:var(--sam);color:#fff}
-.noi select{background:#fff;color:var(--sam)}
-.noi .chon{box-shadow:0 0 0 3px var(--sam)}
-.noi button.chon{box-shadow:0 0 0 3px #fff}
-#fDc{display:flex;gap:8px;margin-top:10px}
-#fDc input{flex:1;min-width:0;height:46px;border:0;border-radius:12px;padding:0 14px;background:#fff;color:var(--sam)}
-#fDc button{height:46px;border:0;border-radius:12px;padding:0 16px;background:var(--sam);color:#fff;font-weight:600}
-#noi{margin:10px 0 0;font-size:14px}
-.loc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0 0}
-.loc select{width:100%;min-width:0;height:44px;border:1px solid var(--vien);border-radius:10px;background:var(--mat);padding:0 8px;font-size:15px;text-overflow:ellipsis}
-.loc select.bat{background:var(--nhat);border-color:var(--tim);font-weight:600}
-#tim{width:100%;height:46px;border:1px solid var(--vien);border-radius:10px;padding:0 14px;background:var(--mat);margin-top:14px}
-.dem{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:6px;color:var(--mo);font-size:14px}
-.dem button{border:0;background:none;font-weight:600;min-height:44px;padding:0;color:var(--chu);text-decoration:underline;text-underline-offset:3px}
-.ds{list-style:none;margin:0;padding:0}
-.ds li{border-top:1px solid var(--vien)}
-.q{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;border:0;background:none;padding:14px 0}
-.q b{font-weight:600;overflow-wrap:anywhere}
-.xa{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.q small{font-size:14px;color:var(--mo);grid-column:1/-1}
-.trong{padding:28px 0;color:var(--mo)}
-.hd{display:flex;gap:10px;margin-top:14px}
-.nut{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--vien);background:var(--mat);font-weight:600;padding:8px 12px}
-.chinh{background:var(--tim);border-color:var(--tim);color:var(--sam)}
-.nut:disabled{opacity:.55}
-.rong{width:100%;margin-top:10px}
-.do{color:var(--do)}
-a.nut{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--mat);border-top:1px solid var(--vien);padding-bottom:env(safe-area-inset-bottom)}
-nav .khung{display:grid;grid-template-columns:1fr 1fr;padding:0}
-nav button{border:0;background:none;height:62px;font-size:14px;font-weight:600;color:var(--mo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-top:3px solid transparent}
-nav button[aria-selected=true]{color:var(--chu);border-top-color:var(--tim)}
-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-selected=true] svg{stroke:var(--tim)}
-dialog{border:0;padding:0;background:var(--mat);color:var(--chu);width:min(100%,560px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0}
-@media(min-width:640px){dialog{margin:auto;border-radius:18px}}
-dialog::backdrop{background:rgba(20,10,42,.6)}
-.hop{padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
-.hop h2{margin:0 0 6px;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
-.hop p{margin:0 0 10px;color:var(--mo);font-size:15px}
-.hop .bao{background:var(--nhat);color:var(--chu);border-radius:10px;padding:10px 12px}
-.o{display:block;font-weight:600;font-size:14px;margin:14px 0 0}
-.o input,.o textarea,.o select{display:block;width:100%;margin-top:6px;border:1px solid var(--vien);border-radius:10px;background:var(--nen);padding:10px 12px;min-height:46px;font-weight:400;font-size:16px}
-.doi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}
-.the{display:flex;flex-wrap:wrap;gap:8px}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--sans);background:radial-gradient(120% 60% at 100% -10%,var(--bg2) 0%,transparent 60%),var(--bg);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button,select,label,a[href],input[type=checkbox]{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;padding:12px 16px 110px}
+.brand{font:600 17px/1.1 var(--sans);margin:0 2px 6px;display:flex;justify-content:center;align-items:center;gap:8px}
+.brand img{width:26px;height:26px;border-radius:7px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-bottom:14px;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card,#toast{animation:none!important}}
+.hero{border:0;background:#9277f5;color:#26124f;padding:20px 18px 18px}
+.hero :focus-visible{outline-color:#26124f}
+.hero .lab{font:600 15px var(--sans);margin:0 0 12px}
+.hero .sub{color:#26124f;margin:10px 0 0}
+.sub{font-size:12px;color:var(--mute);margin-top:5px}
+.row{display:flex;gap:10px}
+.note{flex:1;width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 11px;font:15px var(--sans);background:var(--field);color:var(--ink);outline:none}
+textarea.note{display:block;line-height:1.45;resize:vertical}
+.note:focus{border-color:var(--btn);box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 22%,transparent)}
+.hero .note{background:#fff;border-color:#fff;color:#26124f}
+.dbtn{background:var(--btn);color:var(--btnink);border:1px solid var(--btn);border-radius:12px;padding:9px 8px;min-height:42px;font:700 12.5px var(--sans);white-space:nowrap;transition:transform .12s,background .15s}
+.dbtn:active,.save:active{transform:scale(.97);background:var(--btnhi)}
+.dbtn.ghost{background:transparent;color:var(--pri)}
+.row>.dbtn{flex:1}
+.hero .dbtn{background:#26124f;border-color:#26124f;color:#fff;font-size:13.5px}
+.hero .chon{box-shadow:0 0 0 2px #9277f5,0 0 0 4px #26124f}
+#fDc .dbtn{flex:0 0 auto;padding:9px 16px}
+.save{display:flex;align-items:center;justify-content:center;width:100%;border-radius:16px;padding:13px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font:700 16.5px var(--sans);letter-spacing:.01em;text-align:center;text-decoration:none;transition:transform .12s,background .15s}
+.save.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.loc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.loc select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 4px 10px 9px;min-height:42px;font:600 13px var(--sans);letter-spacing:-.01em;background:var(--field);text-overflow:ellipsis}
+.loc select.bat{background:color-mix(in srgb,var(--btn) 28%,var(--card));border-color:var(--btn)}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;min-height:22px;margin-bottom:12px}
+.lnk{border:0;background:none;color:var(--pri);font:600 13px var(--sans);padding:8px 0;margin:-8px 0}
+.ds{list-style:none;margin:6px 0 -14px;padding:0}
+.ds li{border-top:1px dashed var(--line)}
+.ds li:first-child{border-top:0}
+.q{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;text-align:left;border:0;background:none;padding:14px 0}
+.q b{font:600 14.5px/1.4 var(--sans);overflow-wrap:anywhere}
+.q .xa{font:600 14.5px/1.4 var(--sans);white-space:nowrap}
+.q small{font:500 12px/1.45 var(--sans);color:var(--mute);margin-top:3px;grid-column:1/-1}
+.trong{padding:14px 0;color:var(--mute);font-size:13px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:5px 12px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabbar button{flex:1;max-width:150px;border:0;background:transparent;color:var(--mute);font:600 11px/1.45 var(--sans);padding:1px 6px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tabbar i{display:flex;align-items:center;justify-content:center;width:50px;height:24px;border-radius:12px;transition:background .15s}
+.tabbar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar [aria-selected=true]{color:var(--ink)}
+.tabbar [aria-selected=true] i{background:color-mix(in srgb,var(--btn) 28%,transparent)}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(100%,480px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0}
+@media(min-width:640px){dialog{margin:auto;border-radius:20px}}
+dialog::backdrop{background:rgba(20,10,42,.55)}
+.hop{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+.hop h2{margin:0;font:600 17px/1.35 var(--sans);overflow-wrap:anywhere}
+.hop .sub{margin:4px 0 12px}
+.hop .bao{margin:10px 0 8px;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--btn) 16%,var(--card));color:var(--ink)}
+.fld{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.fld>span,legend{font:600 11px/1.45 var(--sans);letter-spacing:.01em;color:var(--mute)}
+.fld .note{flex:none}
+fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px;padding:0}
+.the{display:flex;flex-wrap:wrap;gap:6px}
 .the label{position:relative}
 .the input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.the span{display:block;border:1px solid var(--vien);border-radius:9px;padding:8px 12px;font-size:15px}
-.the input:checked+span{background:var(--nhat);border-color:var(--tim);font-weight:600}
-.the input:focus-visible+span{outline:3px solid var(--tim)}
-.tick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px}.tick input{width:22px;height:22px;accent-color:var(--tim)}
-.day{position:sticky;bottom:0;display:flex;gap:10px;background:var(--mat);padding:12px 0 calc(14px + env(safe-area-inset-bottom));margin-top:14px;border-top:1px solid var(--vien)}
+.the span{display:block;border:1px solid var(--line);background:var(--field);border-radius:999px;padding:6px 12px;font:500 13px/1.45 var(--sans)}
+.the input:checked+span{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:700}
+.the input:focus-visible+span{outline:2px solid var(--pri);outline-offset:2px}
+.tick{flex:1;display:flex;align-items:center;gap:12px;font:600 14.5px var(--sans);margin-top:34px;height:42px}
+.tick input{width:20px;height:20px;accent-color:var(--btn);margin:0}
+.xoa{width:100%;margin-top:18px;color:var(--over)!important;border-color:var(--over)!important}
+.day{position:sticky;bottom:0;display:flex;gap:10px;background:var(--card);padding:12px 0 calc(14px + env(safe-area-inset-bottom));margin-top:14px;border-top:1px dashed var(--line)}
 .coday{padding-bottom:0}
-.luoi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.hop .loi{color:var(--do);font-weight:600;margin:10px 0 0}
-.hop .loi:empty{display:none}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9;max-width:648px;margin:0 auto;background:var(--sam);color:#fff;border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:15px;border:1px solid var(--tim)}
-#toast button{border:0;background:none;color:#cfc2ff;font-weight:600;min-height:40px;padding:0 4px;white-space:nowrap}
-#cua{position:fixed;inset:0;z-index:50;background:var(--tim);color:var(--sam);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
-#cua strong{font-size:40px;font-style:italic;font-weight:800}
+.luoi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.luoi .dbtn,.rong{min-height:46px;font-size:13.5px}
+.rong{width:100%;margin-top:8px}
+.trung{background:var(--field)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.luoi .chinh{background:var(--btn)!important;border-color:var(--btn)!important;color:var(--btnink)!important}
+.loi{color:var(--over);font-size:13px;font-weight:600;margin:12px 0 0}
+.loi:empty{display:none}
+#toast{position:fixed;bottom:calc(61px + env(safe-area-inset-bottom));left:14px;right:14px;margin:0 auto;max-width:452px;z-index:9;background:#26124f;color:#fff;border-radius:14px;padding:12px 14px;font:500 14px/1.4 var(--sans);display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);overflow-wrap:anywhere;animation:rise .25s both}
+#toast button{border:0;background:none;color:#cfc2ff;font:700 14px var(--sans);padding:6px 2px 6px 8px;flex:none}
+@media(prefers-color-scheme:dark){#toast{background:#ebe5f7;color:#26124f}#toast button{color:#5a3fc0}}
+#cua{position:fixed;inset:0;z-index:50;background:#9277f5;color:#26124f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-size:14px}
+#cua strong{font:600 24px var(--sans)}
 </style>
 </head>
 <body>
-<div id="cua" hidden><img src="icon-512.png" alt="" width="132" height="132"><strong>Ăn <span>Zì</span></strong><span>Đăng nhập Google để mở danh sách.</span><div id="nutGG"></div></div>
+<div id="cua" hidden><img src="icon-512.png" alt="" width="96" height="96"><strong>Ăn Zì</strong><span>Đăng nhập bằng tài khoản Google của bạn để tiếp tục</span><div id="nutGG"></div></div>
 
-<header><div class="khung">
-  <h1>Ăn <span>Zì</span></h1>
-  <div id="noiTim">
-    <div class="noi"><button id="gps">Gần chỗ tôi</button><select id="tKhu" aria-label="Chọn theo quận"></select></div>
-    <form id="fDc" hidden><input id="dc" aria-label="Địa chỉ của bạn" placeholder="Gõ địa chỉ của bạn" autocomplete="street-address"><button>Tìm</button></form>
-    <p id="noi" role="status">Bấm “Gần chỗ tôi” hoặc chọn một quận để xem quán.</p>
-  </div>
-</div></header>
-
-<main class="khung">
+<main class="wrap">
+  <h1 class="brand"><img src="icon-192.png" alt="" width="26" height="26">Ăn Zì</h1>
   <section id="tabTim" role="tabpanel" aria-labelledby="nTim">
-    <div id="coKq" hidden>
+    <div class="card hero">
+      <p class="lab">Tìm quán ở đâu?</p>
+      <div class="row"><button class="dbtn" id="gps">Gần chỗ tôi</button><select class="note" id="tKhu" aria-label="Chọn theo quận"></select></div>
+      <form class="row" id="fDc" style="margin-top:10px" hidden><input class="note" id="dc" aria-label="Địa chỉ của bạn" placeholder="Gõ địa chỉ của bạn" autocomplete="street-address"><button class="dbtn">Tìm</button></form>
+      <p class="sub" id="noi" role="status">Bấm “Gần chỗ tôi” hoặc chọn một quận để xem quán.</p>
+    </div>
+    <div class="card" id="coKq" hidden>
+      <div class="tot"><span id="tDem" role="status"></span><button class="lnk" id="tXoa" hidden>Bỏ bộ lọc</button></div>
       <div class="loc"><select id="tMon" aria-label="Món"></select><select id="tNen" aria-label="Quốc gia"></select><select id="tGia" aria-label="Mức giá"></select></div>
-      <div class="dem"><span id="tDem" role="status"></span><button id="tXoa" hidden>Bỏ bộ lọc</button></div>
-      <button class="nut chinh" id="boc" style="width:100%;margin-bottom:12px">Chọn giúp tôi một quán</button>
+      <button class="save" id="boc" style="margin-top:14px">Chọn giúp tôi một quán</button>
       <ul class="ds" id="tDs"></ul>
     </div>
   </section>
   <section id="tabDs" role="tabpanel" aria-labelledby="nDs" hidden>
-    <input id="tim" type="search" placeholder="Tìm tên quán, món, địa chỉ, ghi chú" aria-label="Tìm trong danh sách">
-    <div class="loc"><select id="dKhu" aria-label="Quận"></select><select id="dPhuong" aria-label="Phường"></select><select id="dMon" aria-label="Món"></select><select id="dNen" aria-label="Quốc gia"></select><select id="dGia" aria-label="Mức giá"></select><select id="dKhac" aria-label="Tình trạng"></select></div>
-    <div class="hd"><button class="nut" id="them">Thêm quán</button><button class="nut" id="kiem">Kiểm tra giá</button></div>
-    <div class="dem"><span id="dDem" role="status">Đang mở danh sách…</span><button id="dXoa" hidden>Bỏ bộ lọc</button></div>
-    <ul class="ds" id="dDs"></ul>
+    <div class="card">
+      <input class="note" id="tim" type="search" placeholder="Tìm tên quán, món, địa chỉ" aria-label="Tìm trong danh sách" style="margin-bottom:8px">
+      <div class="loc"><select id="dKhu" aria-label="Quận"></select><select id="dPhuong" aria-label="Phường"></select><select id="dMon" aria-label="Món"></select><select id="dNen" aria-label="Quốc gia"></select><select id="dGia" aria-label="Mức giá"></select><select id="dKhac" aria-label="Tình trạng"></select></div>
+      <div class="row" style="margin-top:14px"><button class="dbtn" id="them">Thêm quán</button><button class="dbtn ghost" id="kiem">Kiểm tra giá</button></div>
+    </div>
+    <div class="card">
+      <div class="tot" style="margin-bottom:0"><span id="dDem" role="status">Đang mở danh sách…</span><button class="lnk" id="dXoa" hidden>Bỏ bộ lọc</button></div>
+      <ul class="ds" id="dDs"></ul>
+    </div>
   </section>
 </main>
 
-<nav><div class="khung" role="tablist">
-  <button role="tab" id="nTim" aria-controls="tabTim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Tìm quán</button>
-  <button role="tab" id="nDs" aria-controls="tabDs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Danh sách quán</button>
-</div></nav>
+<nav class="tabbar" role="tablist">
+  <button role="tab" id="nTim" aria-controls="tabTim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i>Tìm quán</button>
+  <button role="tab" id="nDs" aria-controls="tabDs"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg></i>Danh sách quán</button>
+</nav>
 <div id="toast" role="status" hidden><span></span><button hidden>Hoàn tác</button></div>
 
 <dialog id="hop" aria-labelledby="hTen"><form class="hop coday" id="fQuan" method="dialog">
-  <h2 id="hTen"></h2><p id="hBao" class="bao" hidden></p><p id="hTin"></p>
-  <div class="hd" style="margin-top:0"><a class="nut chinh" id="hLink" target="_blank" rel="noopener">Mở Google Maps</a><button type="button" class="nut" id="hLai" hidden>Quán khác</button></div>
-  <label class="o">Tên quán<input id="eTen" required></label>
-  <div class="doi"><label class="o">Quốc gia<select id="eNen"></select></label><label class="o">Giá mỗi người<select id="eGia"></select></label></div>
+  <h2 id="hTen"></h2><p id="hBao" class="bao" hidden></p><p class="sub" id="hTin"></p>
+  <div class="row"><a class="save" id="hLink" target="_blank" rel="noopener">Mở Google Maps</a><button type="button" class="save ghost" id="hLai" hidden>Quán khác</button></div>
+  <label class="fld"><span>Tên quán</span><input class="note" id="eTen" required></label>
+  <div class="row"><label class="fld"><span>Quốc gia</span><select class="note" id="eNen"></select></label><label class="fld"><span>Giá mỗi người</span><select class="note" id="eGia"></select></label></div>
   <fieldset><legend>Món</legend><div class="the" id="eMon"></div></fieldset>
-  <label class="o">Địa chỉ<textarea id="eDiaChi" rows="2"></textarea></label>
-  <div class="doi"><label class="o">Quận, khu vực<input id="eKhu" list="lk"></label><label class="o">Phường, xã<input id="ePhuong" list="lp"></label></div>
+  <label class="fld"><span>Địa chỉ</span><textarea class="note" id="eDiaChi" rows="2"></textarea></label>
+  <div class="row"><label class="fld"><span>Quận, khu vực</span><input class="note" id="eKhu" list="lk"></label><label class="fld"><span>Phường, xã</span><input class="note" id="ePhuong" list="lp"></label></div>
   <datalist id="lk"></datalist><datalist id="lp"></datalist>
-  <label class="o">Ghi chú<textarea id="eGhi" rows="2"></textarea></label>
-  <div class="doi"><label class="o">Điểm (0–10)<input id="eDiem" type="number" inputmode="decimal" min="0" max="10" step="0.5"></label><label class="tick" style="margin-top:36px"><input type="checkbox" id="eDi">Đã đi</label></div>
-  <button type="button" class="nut rong do" id="hDong">Quán đã đóng cửa vĩnh viễn</button>
+  <label class="fld"><span>Ghi chú</span><textarea class="note" id="eGhi" rows="2"></textarea></label>
+  <div class="row"><label class="fld"><span>Điểm (0–10)</span><input class="note" id="eDiem" type="number" inputmode="decimal" min="0" max="10" step="0.5"></label><label class="tick"><input type="checkbox" id="eDi">Đã đi</label></div>
+  <button type="button" class="dbtn ghost xoa" id="hDong">Quán đã đóng cửa vĩnh viễn</button>
   <p class="loi" id="hLoi" role="alert"></p>
-  <div class="day"><button type="button" class="nut" data-dong id="hHuy">Đóng</button><button class="nut chinh" id="luu">Lưu</button></div>
+  <div class="day"><button type="button" class="save ghost" data-dong id="hHuy">Đóng</button><button class="save" id="luu">Lưu</button></div>
 </form></dialog>
 
 <dialog id="hopKiem" aria-labelledby="kTen"><div class="hop">
-  <p id="kDem" role="status"></p><h2 id="kTen"></h2><p id="kTin"></p>
-  <a class="nut chinh" id="kLink" target="_blank" rel="noopener">Mở Google Maps</a>
-  <p style="margin:14px 0 0">Xem xong quay lại đây, chọn giá mỗi người:</p>
+  <p class="sub" id="kDem" role="status" style="margin:0 0 4px"></p><h2 id="kTen"></h2><p class="sub" id="kTin"></p>
+  <a class="save" id="kLink" target="_blank" rel="noopener">Mở Google Maps</a>
+  <p class="sub" style="margin:14px 0 0">Xem xong quay lại đây, chọn giá mỗi người:</p>
   <div class="luoi" id="kGia"></div>
-  <button class="nut rong" id="kKhong">Còn mở, không rõ giá</button>
-  <button class="nut rong do" id="kDong">Đã đóng cửa vĩnh viễn</button>
+  <button class="dbtn trung rong" id="kKhong">Còn mở, không rõ giá</button>
+  <button class="dbtn ghost xoa rong" id="kDong" style="margin-top:8px">Đã đóng cửa vĩnh viễn</button>
   <p class="loi" id="kLoi" role="alert"></p>
-  <div class="hd"><button class="nut" data-dong>Dừng</button><button class="nut" id="kLui">Quay lại</button><button class="nut" id="kQua">Bỏ qua</button></div>
+  <div class="row" style="margin-top:14px"><button class="dbtn ghost" data-dong>Dừng</button><button class="dbtn ghost" id="kLui">Quay lại</button><button class="dbtn ghost" id="kQua">Bỏ qua</button></div>
 </div></dialog>
 
 <dialog id="hopThem" aria-labelledby="tTen"><form class="hop" id="fThem" method="dialog">
-  <h2 id="tTen">Thêm quán</h2><p>Nhanh nhất: trên Google Maps, mở quán, bấm Chia sẻ rồi chọn Ăn Zì. Hoặc dán link vào đây.</p>
-  <label class="o">Link Google Maps<input id="tLink" type="text" inputmode="url" placeholder="https://maps.app.goo.gl/…"></label>
+  <h2 id="tTen">Thêm quán</h2><p class="sub" style="margin-bottom:0">Nhanh nhất: trên Google Maps, mở quán, bấm Chia sẻ rồi chọn Ăn Zì. Hoặc dán link vào đây.</p>
+  <label class="fld"><span>Link Google Maps</span><input class="note" id="tLink" type="text" inputmode="url" placeholder="https://maps.app.goo.gl/…"></label>
   <p class="loi" id="tLoi" role="alert"></p>
-  <div class="hd"><button type="button" class="nut" data-dong>Đóng</button><button class="nut chinh" id="tLuu">Đọc thông tin quán</button></div>
+  <div class="row" style="margin-top:20px"><button type="button" class="save ghost" data-dong>Đóng</button><button class="save" id="tLuu">Đọc thông tin</button></div>
 </form></dialog>
 
 <script>
@@ -307,7 +322,7 @@ $('dXoa').onclick=function(){$('tim').value='';$('dKhac').value='';OD.forEach(fu
 function ve(){veTim();veDanhSach()}
 function tab(t){
   ['Tim','Ds'].forEach(function(x){$('tab'+x).hidden=x!==t;$('n'+x).setAttribute('aria-selected',x===t)});
-  $('noiTim').hidden=t!=='Tim';window.scrollTo(0,0);try{localStorage.setItem('qa_tab',t)}catch(e){}
+  window.scrollTo(0,0);try{localStorage.setItem('qa_tab',t)}catch(e){}
 }
 $('nTim').onclick=function(){tab('Tim')};$('nDs').onclick=function(){tab('Ds')};
 
@@ -364,7 +379,7 @@ function hienKiem(){
   if(vt>=hang.length){$('hopKiem').close();return}
   var q=hang[vt];$('kDem').textContent='Quán '+(vt+1)+' trong '+hang.length;$('kTen').textContent=q.ten;
   $('kTin').textContent=[q.nen,q.diaChi].filter(Boolean).join(' · ');$('kLink').href=q.link;$('kLui').disabled=!vt;
-  var g=$('kGia');g.textContent='';GIA.forEach(function(x){var b=tao('button','nut'+(q.gia===x?' chinh':''),x);b.onclick=function(){ghiKiem({gia:x})};g.appendChild(b)});
+  var g=$('kGia');g.textContent='';GIA.forEach(function(x){var b=tao('button','dbtn trung'+(q.gia===x?' chinh':''),x);b.onclick=function(){ghiKiem({gia:x})};g.appendChild(b)});
 }
 function ghiKiem(d){
   // Sang quán kế ngay, lưu ở nền; lỗi thì trả lại như cũ và báo tên quán.
@@ -385,7 +400,7 @@ $('hopKiem').addEventListener('close',ve);
 /* ---- Thêm quán từ link ---- */
 function docLink(s){
   var b=$('tLuu');b.disabled=true;b.textContent='Đang đọc quán…';$('tLoi').textContent='';
-  var xong=function(){b.disabled=false;b.textContent='Đọc thông tin quán'};
+  var xong=function(){b.disabled=false;b.textContent='Đọc thông tin'};
   goi('docQuan',[s],function(r){
     xong();$('tLink').value='';$('hopThem').close();
     moQuan(r.quan,{nhap:r,bao:(r.daDong?'Quán này bạn từng đánh dấu đóng cửa. Bấm Lưu để đưa trở lại app.':r.daCo?'Quán này đã có trong danh sách.':'Kiểm tra lại thông tin rồi bấm Lưu quán.')+(coVt(r.quan)?'':' Chưa lấy được vị trí, bạn điền địa chỉ để app tính khoảng cách.')});
