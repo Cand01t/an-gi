@@ -90,7 +90,10 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
 .xoa{width:100%;margin-top:18px;color:var(--over)!important;border-color:var(--over)!important}
 .day{position:sticky;bottom:0;display:flex;gap:10px;background:var(--card);padding:12px 0 calc(14px + env(safe-area-inset-bottom));margin-top:14px;border-top:1px dashed var(--line)}
 .coday{padding-bottom:0}
-.luoi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.moi{border:1px dashed color-mix(in srgb,var(--btn) 55%,var(--line));background:transparent;color:var(--pri);border-radius:999px;padding:6px 12px;font:600 13px/1.45 var(--sans)}
+.nhapmoi{margin-top:8px}
+.nhapmoi .dbtn{flex:0 0 auto;padding:9px 16px}
+.luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
 .luoi .dbtn,.rong{min-height:46px;font-size:13.5px}
 .rong{width:100%;margin-top:8px}
 .trung{background:var(--field)!important;border-color:var(--line)!important;color:var(--ink)!important}
@@ -148,8 +151,12 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
   <h2 id="hTen"></h2><p id="hBao" class="bao" hidden></p><p class="sub" id="hTin"></p>
   <div class="row"><a class="save" id="hLink" target="_blank" rel="noopener">Mở Google Maps</a><button type="button" class="save ghost" id="hLai" hidden>Quán khác</button></div>
   <label class="fld"><span>Tên quán</span><input class="note" id="eTen" required></label>
-  <div class="row"><label class="fld"><span>Quốc gia</span><select class="note" id="eNen"></select></label><label class="fld"><span>Giá mỗi người</span><select class="note" id="eGia"></select></label></div>
-  <fieldset><legend>Món</legend><div class="the" id="eMon"></div></fieldset>
+  <div class="row"><label class="fld"><span>Quốc gia</span><select class="note" id="eNen"></select></label><label class="fld"><span>Mức giá</span><select class="note" id="eGia"></select></label></div>
+  <button type="button" class="moi" id="mNen" style="margin-top:8px">+ Thêm quốc gia</button>
+  <div class="row nhapmoi" id="oNen" hidden><input class="note" maxlength="40" aria-label="Tên quốc gia mới" placeholder="Tên quốc gia"><button type="button" class="dbtn">Thêm</button></div>
+  <fieldset><legend>Loại món ăn</legend><div class="the" id="eMon"></div></fieldset>
+  <button type="button" class="moi" id="mMon" style="margin-top:8px">+ Thêm loại món</button>
+  <div class="row nhapmoi" id="oMon" hidden><input class="note" maxlength="40" aria-label="Tên loại món mới" placeholder="Tên loại món"><button type="button" class="dbtn">Thêm</button></div>
   <label class="fld"><span>Địa chỉ</span><textarea class="note" id="eDiaChi" rows="2" placeholder="Gõ địa chỉ hoặc dán link Google Maps"></textarea></label>
   <p class="sub" id="dcTin" role="status" style="margin:5px 0 0"></p>
   <div class="row"><label class="fld"><span>Quận, khu vực</span><input class="note" id="eKhu" list="lk"></label><label class="fld"><span>Phường, xã</span><input class="note" id="ePhuong" list="lp"></label></div>
@@ -164,7 +171,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
 <dialog id="hopKiem" aria-labelledby="kTen"><div class="hop">
   <p class="sub" id="kDem" role="status" style="margin:0 0 4px"></p><h2 id="kTen"></h2><p class="sub" id="kTin"></p>
   <a class="save" id="kLink" target="_blank" rel="noopener">Mở Google Maps</a>
-  <p class="sub" style="margin:14px 0 0">Xem xong quay lại đây, chọn giá mỗi người:</p>
+  <p class="sub" style="margin:14px 0 0">Xem xong quay lại đây, chọn mức giá:</p>
   <div class="luoi" id="kGia"></div>
   <button class="dbtn trung rong" id="kKhong">Còn mở, không rõ giá</button>
   <button class="dbtn ghost xoa rong" id="kDong" style="margin-top:8px">Đã đóng cửa vĩnh viễn</button>
@@ -256,7 +263,7 @@ function locTheo(p,loai,goc){
 function dong(q,k){
   var li=tao('li'),b=tao('button','q');
   b.appendChild(tao('b','',q.ten));b.appendChild(tao('span','xa',chuKm(k)));
-  b.appendChild(tao('small','',[q.nen,mon(q).join(', '),q.gia?q.gia+'/người':''].filter(Boolean).join(' · ')||'Chưa có nhãn món'));
+  b.appendChild(tao('small','',[q.nen,mon(q).join(', '),q.gia?'Giá '+q.gia.toLowerCase():''].filter(Boolean).join(' · ')||'Chưa có nhãn món'));
   var s=[q.khu,q.phuong,coVt(q)?'':'Chưa có vị trí',q.daDi?'Đã đi'+(q.diem!==''&&q.diem!=null?', '+q.diem+'/10':''):''].filter(Boolean).join(' · ');
   if(s)b.appendChild(tao('small','',s));
   b.onclick=function(){moQuan(q)};li.appendChild(b);return li;
@@ -341,6 +348,29 @@ function toast(t,lui){
 }
 
 /* ---- Trang của một quán ---- */
+function theMon(x,chon){var l=tao('label'),i=tao('input');i.type='checkbox';i.value=x;i.checked=chon;l.appendChild(i);l.appendChild(tao('span','',x));$('eMon').appendChild(l)}
+// Thêm quốc gia hoặc loại món mới. Trùng tên thì chọn mục có sẵn; danh mục chỉ ghi khi bấm Lưu.
+function themMuc(l){
+  var o=$('o'+l).firstElementChild,x=o.value.replace(/,/g,' ').replace(/\s+/g,' ').trim();
+  if(x){
+    x=x.charAt(0).toUpperCase()+x.slice(1);var bang=function(e){return e.value.toLowerCase()===x.toLowerCase()};
+    if(l==='Nen'){
+      var c=[].slice.call($('eNen').options).filter(bang)[0];
+      if(!c){c=tao('option','',x);c.value=x;$('eNen').appendChild(c)}
+      $('eNen').value=c.value;
+    }else{
+      var k=[].slice.call($('eMon').querySelectorAll('input')).filter(bang)[0];
+      if(k)k.checked=true;else theMon(x,true);
+    }
+  }
+  o.value='';$('o'+l).hidden=true;$('m'+l).hidden=false;
+}
+['Nen','Mon'].forEach(function(l){
+  var o=$('o'+l);
+  $('m'+l).onclick=function(){this.hidden=true;o.hidden=false;o.firstElementChild.focus()};
+  o.lastElementChild.onclick=function(){themMuc(l)};
+  o.firstElementChild.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();themMuc(l)}};
+});
 function moQuan(q,o){
   o=o||{};dang=q;nhap=o.nhap||null;tuLink=null;docSo++;$('luu').disabled=false;$('eDiaChi').disabled=false;dcCu=q.diaChi||'';$('dcTin').textContent=DC_GOI;$('dcTin').classList.remove('loi2');
   $('hTen').textContent=nhap&&!nhap.daCo?'Quán mới: '+q.ten:q.ten;$('hBao').textContent=o.bao||'';$('hBao').hidden=!o.bao;
@@ -349,7 +379,8 @@ function moQuan(q,o){
   dien($('eNen'),NEN.concat(q.nen&&NEN.indexOf(q.nen)<0?[q.nen]:[]).map(function(x){return [x,x]}),'Chưa rõ');$('eNen').value=q.nen||'';
   dien($('eGia'),GIA.map(function(x){return [x,x]}),'Chưa rõ');$('eGia').value=q.gia||'';
   var co=mon(q),h=$('eMon');h.textContent='';
-  MON.concat(co.filter(function(x){return MON.indexOf(x)<0})).forEach(function(x){var l=tao('label'),i=tao('input');i.type='checkbox';i.value=x;i.checked=co.indexOf(x)>=0;l.appendChild(i);l.appendChild(tao('span','',x));h.appendChild(l)});
+  MON.concat(co.filter(function(x){return MON.indexOf(x)<0})).forEach(function(x){theMon(x,co.indexOf(x)>=0)});
+  ['Nen','Mon'].forEach(function(l){$('o'+l).hidden=true;$('m'+l).hidden=false;$('o'+l).firstElementChild.value=''});
   $('eDiaChi').value=q.diaChi||'';$('eKhu').value=q.khu||'';$('ePhuong').value=q.phuong||'';$('eGhi').value=q.ghiChu||'';$('eDiem').value=q.diem==null?'':q.diem;$('eDi').checked=!!q.daDi;
   [['lk','khu'],['lp','phuong']].forEach(function(x){var s={};Q.forEach(function(a){if(a[x[1]])s[a[x[1]]]=1});$(x[0]).textContent='';Object.keys(s).sort(abc).forEach(function(v){var p=tao('option');p.value=v;$(x[0]).appendChild(p)})});
   $('hDong').hidden=!!nhap;$('hDong').textContent='Quán đã đóng cửa vĩnh viễn';$('hDong').dataset.hoi='';
@@ -375,7 +406,7 @@ $('eDiaChi').oninput=function(){
   },function(t){if(so!==docSo){el.disabled=false;return}xong();tin.classList.add('loi2');tin.textContent=t});
 };
 $('fQuan').onsubmit=function(e){
-  e.preventDefault();var q=dang,n=nhap,b=$('luu'),chu=b.textContent;b.disabled=true;b.textContent='Đang lưu…';$('hLoi').textContent='';
+  e.preventDefault();themMuc('Nen');themMuc('Mon');var q=dang,n=nhap,b=$('luu'),chu=b.textContent;b.disabled=true;b.textContent='Đang lưu…';$('hLoi').textContent='';
   var d={ten:$('eTen').value,nen:$('eNen').value,mon:[].slice.call($('eMon').querySelectorAll('input:checked')).map(function(i){return i.value}),gia:$('eGia').value,diem:$('eDiem').value,ghiChu:$('eGhi').value,daDi:$('eDi').checked,diaChi:$('eDiaChi').value,khu:$('eKhu').value.trim(),phuong:$('ePhuong').value.trim()};
   if(n){d.moi=!n.daCo;d.dong=false;d.viTri=n.viTri;d.diaChiGoc=q.diaChi;d.khuGoc=q.khu;d.phuongGoc=q.phuong}
   if(tuLink){
@@ -385,6 +416,7 @@ $('fQuan').onsubmit=function(e){
   goi('luuQuan',[q.pid,d],function(r){
     var m=r.quan||r,i=Q.findIndex(function(x){return x.pid===q.pid||x.pid===m.pid});
     if(i<0)Q.push(m);else Object.assign(Q[i],m);
+    if(m.nen&&NEN.indexOf(m.nen)<0)NEN.push(m.nen);mon(m).forEach(function(x){if(MON.indexOf(x)<0)MON.push(x)});
     b.disabled=false;b.textContent=chu;luuTam();
     if(dang===q){if(n)n.xong=true;$('hop').close()}
     ve();toast(r.bao||(n&&!n.daCo?'Đã thêm '+m.ten+'.':'Đã lưu.'));
