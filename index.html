@@ -88,6 +88,7 @@ h1 span,#cua strong span{color:#fff}
     <select class="loc" id="lGia" aria-label="Giá mỗi người"></select>
     <button class="loc" id="lChua" aria-pressed="false">Chưa đi</button>
     <button class="loc" id="lXem" aria-pressed="false">Cần xem lại</button>
+    <button class="loc" id="lNghi" aria-pressed="false" hidden>Đã đóng cửa</button>
   </div>
 </div></div>
 <main class="khung">
@@ -155,10 +156,21 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 'use strict';
 var $=function(i){return document.getElementById(i)}, Q=[],NEN=[],MON=[],viTri=null,dangSua=null,dsHien=[];
 var GIA=[],CHUA='(chưa rõ)';
-var bat={lChua:false,lXem:false};
+var bat={lChua:false,lXem:false,lNghi:false};
 function goi(ten,ds,ok,hong){CAU(ten,ds,ok,hong)}
 function kd(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function mon(q){return String(q.mon||'').split(',').map(function(x){return x.trim()}).filter(Boolean)}
+function coMaps(q){return !q.gia&&q.giaTu!==''&&q.giaTu!=null}
+function chuMaps(q){var a=+q.giaTu,b=q.giaDen;return (b===''||b==null?'từ '+a+'k':a?a+'–'+b+'k':'dưới '+b+'k')+'/người (Maps)'}
+function chuGia(q){return q.gia?q.gia+'/người':coMaps(q)?chuMaps(q):''}
+var MOC=[[0,50],[50,150],[150,400],[400,1e9]];
+// Giá tự chọn khớp đúng một mức; giá Maps là khoảng nên khớp mọi mức mà nó phủ tới.
+function mucGia(q){
+  if(q.gia)return [q.gia];if(!coMaps(q))return [CHUA];
+  var a=+q.giaTu,b=q.giaDen===''||q.giaDen==null?1e9:+q.giaDen;
+  return GIA.filter(function(g,i){return a<MOC[i][1]&&b>MOC[i][0]});
+}
+function nghi(q){return q.tinhTrang==='Đóng cửa vĩnh viễn'||q.tinhTrang==='Không còn trên Maps'}
 function km(q){
   if(!viTri||q.lat==='')return null;
   var r=Math.PI/180,a=Math.sin((q.lat-viTri.lat)*r/2),b=Math.sin((q.lng-viTri.lng)*r/2);
@@ -171,7 +183,7 @@ function dien(el,ds,dau){
   el.value=cu;if(el.selectedIndex<0)el.value='';
 }
 function demTheo(f,ds){
-  var m={};(ds||Q).forEach(function(q){[].concat(f(q)).forEach(function(k){k=k||CHUA;m[k]=(m[k]||0)+1})});
+  var m={};(ds||Q).filter(function(q){return !nghi(q)}).forEach(function(q){[].concat(f(q)).forEach(function(k){k=k||CHUA;m[k]=(m[k]||0)+1})});
   return Object.keys(m).sort(function(a,b){return (a===CHUA)-(b===CHUA)||m[b]-m[a]||a.localeCompare(b,'vi')}).map(function(k){return [k,k+' ('+m[k]+')']});
 }
 function veLoc(){
@@ -180,16 +192,16 @@ function veLoc(){
   dien($('lPhuong'),demTheo(function(q){return q.phuong},Q.filter(function(q){return !k||(q.khu||CHUA)===k})),'Phường, xã');
   dien($('lNen'),demTheo(function(q){return q.nen}),'Nền ẩm thực');
   dien($('lMon'),demTheo(function(q){var m=mon(q);return m.length?m:['']}),'Món');
-  dien($('lGia'),GIA.concat(['']).map(function(g){return [g||CHUA,(g||'Chưa rõ giá')+' ('+Q.filter(function(q){return (q.gia||'')===g}).length+')']}),'Giá');
+  dien($('lGia'),GIA.concat(['']).map(function(g){return [g||CHUA,(g||'Chưa rõ giá')+' ('+Q.filter(function(q){return !nghi(q)&&mucGia(q).indexOf(g||CHUA)>=0}).length+')']}),'Giá');
 }
 function loc(){
   var t=kd($('tim').value.trim()),v=function(i){return $(i).value};
   var r=Q.filter(function(q){
     var m=mon(q);
-    return (!t||kd([q.ten,q.nen,q.mon,q.ghiChu,q.diaChi].join(' ')).indexOf(t)>=0)
+    return nghi(q)===bat.lNghi&&(!t||kd([q.ten,q.nen,q.mon,q.ghiChu,q.diaChi].join(' ')).indexOf(t)>=0)
       &&(!v('lKhu')||(q.khu||CHUA)===v('lKhu'))&&(!v('lPhuong')||(q.phuong||CHUA)===v('lPhuong'))
       &&(!v('lNen')||(q.nen||CHUA)===v('lNen'))&&(!v('lMon')||(m.length?m:[CHUA]).indexOf(v('lMon'))>=0)
-      &&(!v('lGia')||(q.gia||CHUA)===v('lGia'))
+      &&(!v('lGia')||mucGia(q).indexOf(v('lGia'))>=0)
       &&(!bat.lChua||!q.daDi)&&(!bat.lXem||q.canXem);
   });
   return r.map(function(q){return {q:q,k:km(q)}}).sort(function(a,b){
@@ -202,14 +214,16 @@ function ve(){
   veLoc();dsHien=loc();
   var ul=$('ds');ul.textContent='';
   ['lKhu','lPhuong','lNen','lMon','lGia'].forEach(function(i){$(i).classList.toggle('bat',!!$(i).value)});
-  var co=$('tim').value||['lKhu','lPhuong','lNen','lMon','lGia'].some(function(i){return $(i).value})||bat.lChua||bat.lXem;
+  var co=$('tim').value||['lKhu','lPhuong','lNen','lMon','lGia'].some(function(i){return $(i).value})||bat.lChua||bat.lXem||bat.lNghi;
+  var n=Q.filter(nghi).length;$('lNghi').hidden=!n&&!bat.lNghi;$('lNghi').textContent='Đã đóng cửa ('+n+')';
   $('xoa').hidden=!co;
-  $('dem').textContent=dsHien.length+(co?' trong '+Q.length:'')+' quán'+(viTri?', gần nhất trước':'');
+  $('dem').textContent=dsHien.length+(co?' trong '+(bat.lNghi?n:Q.length-n):'')+' quán'+(viTri?', gần nhất trước':'');
   dsHien.forEach(function(o){
     var q=o.q,li=tao('li'),b=tao('button','q');
     b.appendChild(tao('b','',q.ten));b.appendChild(tao('span','xa',chuKm(o.k)));
-    var s1=tao('small','',[q.nen,mon(q).join(', '),q.gia?q.gia+'/người':''].filter(Boolean).join(' · ')||'Chưa có nhãn món');b.appendChild(s1);
+    var s1=tao('small','',[q.nen,mon(q).join(', '),chuGia(q)].filter(Boolean).join(' · ')||'Chưa có nhãn món');b.appendChild(s1);
     var s2=tao('small','',[q.khu,q.phuong,q.lat===''?'Chưa có vị trí':'',q.daDi?'Đã đi'+(q.diem!==''?', '+q.diem+'/10':''):''].filter(Boolean).join(' · '));
+    if(q.tinhTrang&&q.tinhTrang!=='Hoạt động'){if(s2.firstChild)s2.insertBefore(document.createTextNode(' · '),s2.firstChild);s2.insertBefore(tao('span','dong',q.tinhTrang),s2.firstChild)}
     if(s2.firstChild)b.appendChild(s2);
     b.onclick=function(){moQuan(q,false)};li.appendChild(b);ul.appendChild(li);
   });
@@ -218,7 +232,7 @@ function ve(){
 function moQuan(q,boc,bao){
   dangSua=q;$('hBao').textContent=bao||'';$('hBao').hidden=!bao;$('eTen').value=q.ten;
   dien($('eGia'),GIA.map(function(x){return [x,x]}),'Chưa rõ');$('hTen').textContent=q.ten;
-  $('hTin').textContent=[chuKm(km(q)),q.diaChi].filter(Boolean).join(' · ')||'Chưa có địa chỉ.';
+  $('hTin').textContent=[chuKm(km(q)),q.diaChi,coMaps(q)?chuMaps(q):'',q.tinhTrang==='Hoạt động'?'':q.tinhTrang].filter(Boolean).join(' · ')||'Chưa có địa chỉ.';
   $('hLink').href=q.link;$('hLai').hidden=!boc;$('hLoi').textContent='';
   dien($('eNen'),NEN.concat(q.nen&&NEN.indexOf(q.nen)<0?[q.nen]:[]).map(function(x){return [x,x]}),'Chưa rõ');$('eNen').value=q.nen;
   var co=mon(q),h=$('eMon');h.textContent='';
@@ -228,7 +242,7 @@ function moQuan(q,boc,bao){
   if(!$('hop').open)$('hop').showModal();$('hop').scrollTop=0;
 }
 function boc(){
-  var d=dsHien.filter(function(o){return o.q!==dangSua});
+  var d=dsHien.filter(function(o){return o.q!==dangSua&&!nghi(o.q)&&o.q.tinhTrang!=='Tạm đóng'});
   // Có vị trí thì chỉ bốc trong 15 quán gần nhất.
   if(viTri)d=d.slice(0,15);
   if(!d.length){$('dem').textContent='Không còn quán nào khác trong danh sách này.';return}
@@ -268,9 +282,9 @@ $('fvt').onsubmit=function(e){e.preventDefault();var s=$('dc').value.trim();if(!
 $('tim').oninput=ve;
 ['lPhuong','lNen','lMon','lGia'].forEach(function(i){$(i).onchange=ve});
 $('lKhu').onchange=function(){$('lPhuong').value='';ve()};
-['lChua','lXem'].forEach(function(i){$(i).onclick=function(){bat[i]=!bat[i];this.classList.toggle('bat',bat[i]);this.setAttribute('aria-pressed',bat[i]);ve()}});
+['lChua','lXem','lNghi'].forEach(function(i){$(i).onclick=function(){bat[i]=!bat[i];this.classList.toggle('bat',bat[i]);this.setAttribute('aria-pressed',bat[i]);ve()}});
 $('xoa').onclick=function(){$('tim').value='';['lKhu','lPhuong','lNen','lMon','lGia'].forEach(function(i){$(i).value=''});
-  ['lChua','lXem'].forEach(function(i){bat[i]=false;$(i).classList.remove('bat');$(i).setAttribute('aria-pressed','false')});ve()};
+  ['lChua','lXem','lNghi'].forEach(function(i){bat[i]=false;$(i).classList.remove('bat');$(i).setAttribute('aria-pressed','false')});ve()};
 function nhan(r){Q=r.quan;NEN=r.nen;MON=r.mon;GIA=r.gia}
 function luuTam(){try{localStorage.setItem('qa_data',JSON.stringify({quan:Q,nen:NEN,mon:MON,gia:GIA}))}catch(e){}}
 // Nội dung chia sẻ từ Google Maps đến qua địa chỉ ?text=...
