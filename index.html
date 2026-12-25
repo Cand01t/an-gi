@@ -157,7 +157,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.18.0</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.19.0</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -382,6 +382,18 @@ function veSao(h,n,bam){
   h.textContent='';for(var i=1;i<=5;i++)(function(i){var b=tao('button',i<=n?'on':'');b.type='button';b.innerHTML=SAO;b.setAttribute('aria-label',i+' sao');b.setAttribute('aria-pressed',i<=n);b.onclick=function(){bam(i)};h.appendChild(b)})(i);
 }
 // Mỗi mục một dòng; chạm vào thì mở hộp sửa của mục đó.
+// Tên đường lấy từ địa chỉ: bỏ mã vị trí, số nhà, chữ "Đường" thừa. Không đọc ra được thì trả về rỗng.
+function tenDuong(q){
+  var SO=/^(?:(?:số|hẻm|ngõ|kiệt|lô)\s+)*[a-z]{0,2}\d+[a-z]{0,2}(?:\s*[\/\-–.]\s*[a-z]{0,2}\d*[a-z]{0,2})*(?:\s*bis)?\s+(?!tháng\b)/i,
+    p=String(q.diaChi||'').normalize('NFC').split(',').map(function(x){return x.trim()}).filter(function(x){return x&&!/^(việt nam|vietnam)$/i.test(x)&&!/^[0-9A-Z]{4,}\+[0-9A-Z]{2,}/.test(x)});
+  var dau=p[0],n=p.length;
+  var bo=[q.khu,q.phuong,String(q.phuong||'').replace(/^(phường|xã|thị trấn)\s+/i,'')].filter(Boolean).map(kd);
+  p=p.filter(function(x){return bo.indexOf(kd(x))<0&&!/^(phường|xã|quận|huyện|thị trấn|thành phố|p\.|q\.|tp\.?)\s*/i.test(x)});
+  var x=p.find(function(x){return SO.test(x)&&!/^(tầng|lầu)/i.test(x)});
+  if(!x&&p[0]===dau&&n>2&&!/^(tầng|lầu)/i.test(dau))x=dau;   // không có số nhà: chỉ tin phần đầu khi phía sau còn phường và thành phố
+  if(!x)return '';
+  return x.replace(SO,'').replace(/^(?:đường|đ\.)\s*(.*)$/i,function(a,t){return /^(số\s*)?\d|^[a-z]{1,2}\d+$/i.test(t)?'Đường '+t:t}).trim();
+}
 var MUC=[['nen','Quốc gia'],['gia','Mức giá'],['mon','Loại món ăn'],['khu','Khu vực'],['ghiChu','Ghi chú (món ngon nên gọi)']];
 function veQuan(){
   var q=dang;$('hTen').textContent=q.ten;veSao($('hSao'),+q.diem||0,function(n){if(+q.diem)moSua('diem',n);else doi({diem:n})});
@@ -389,7 +401,7 @@ function veQuan(){
   $('hLink').href=q.link;$('eDi').checked=!!q.daDi;$('hDiChu').textContent=q.daDi?'Rồi':'Chưa';
   var h=$('hTt');h.textContent='';
   MUC.forEach(function(m){
-    var k=m[0],b=tao('button','muc'),t=tao('span'),v=k==='khu'?[q.khu,q.phuong].filter(Boolean).join(' · '):q[k];
+    var k=m[0],b=tao('button','muc'),t=tao('span'),v=k==='khu'?[q.khu,tenDuong(q)].filter(Boolean).join(' · '):q[k];
     b.type='button';b.dataset.sua=k;t.appendChild(tao('small','',m[1]));
     if(k==='mon'&&v){var c=tao('span','the');mon(q).forEach(function(x){c.appendChild(tao('i','',x))});t.appendChild(c)}
     else t.appendChild(tao('b',v?'':'chua',v||'Chưa có'));
