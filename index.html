@@ -169,7 +169,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.21.0</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.21.1</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -385,7 +385,7 @@ $('dXoa').onclick=function(){$('tim').value='';$('dKhac').value='';OD.forEach(fu
 function ve(){veTim();veDanhSach()}
 function tab(t){
   ['Tim','Ds'].forEach(function(x){$('tab'+x).hidden=x!==t;$('n'+x).setAttribute('aria-selected',x===t)});
-  $('noiTim').hidden=t!=='Tim';document.querySelector('header').classList.toggle('tim',t==='Tim');choGiua();window.scrollTo(0,0);try{localStorage.setItem('qa_tab',t)}catch(e){}
+  $('noiTim').hidden=t!=='Tim';document.querySelector('header').classList.toggle('tim',t==='Tim');choGiua();window.scrollTo(0,0)
 }
 $('nTim').onclick=function(){tab('Tim')};$('nDs').onclick=function(){tab('Ds')};
 
@@ -594,8 +594,8 @@ function luuTam(){try{localStorage.setItem('qa_data',JSON.stringify({quan:Q,nen:
 // Nội dung chia sẻ từ Google Maps đến qua địa chỉ ?text=...
 var ts=new URLSearchParams(location.search),chiaSe=[ts.get('title'),ts.get('text'),ts.get('url')].filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i}).join('\n');
 if(chiaSe)history.replaceState(null,'',location.pathname);
-var tb='Tim';try{tb=localStorage.getItem('qa_tab')==='Ds'?'Ds':'Tim';var cu=JSON.parse(localStorage.getItem('qa_data'));if(cu)nhan(cu)}catch(e){}
-tab(tb);ve();if(!Q.length)$('dDem').textContent='Đang mở danh sách…';
+try{localStorage.removeItem('qa_tab');var cu=JSON.parse(localStorage.getItem('qa_data'));if(cu)nhan(cu)}catch(e){}
+tab('Tim');ve();if(!Q.length)$('dDem').textContent='Đang mở danh sách…';
 function moChiaSe(l){$('tLink').value=chiaSe.replace(/\n/g,' ');$('hopThem').showModal();if(l)$('tLoi').textContent=l;else docLink(chiaSe)}
 // Quay lại app sau hơn 5 phút thì tự lấy dữ liệu mới từ sheet, trừ khi đang mở hộp nào đó.
 var lanTai=Date.now();
