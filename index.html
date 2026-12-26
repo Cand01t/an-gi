@@ -34,6 +34,18 @@ header h1{font:italic 800 17px/1.1 var(--sans);letter-spacing:-.01em;margin:0}
 #noiTim .save:active{background:#3a1f73}
 #noiTim .chon{box-shadow:0 0 0 2px #9277f5,0 0 0 4px #26124f}
 #noiTim .sub{color:#26124f;margin:10px 0 0}
+/* Chưa chọn chỗ: khung chọn nằm giữa màn hình. Chọn xong thì trượt lên nhường chỗ cho danh sách. */
+body.cho{background:#9277f5}
+.cho header{flex:1 0 auto;display:flex;flex-direction:column}
+.cho header .top,.cho #noiTim{width:100%}
+.cho #noiTim{margin:auto}
+.cho #noiTim .sub{text-align:center}
+.cho .wrap{flex:none}
+.cho .foot{color:#26124f}
+header{view-transition-name:dau}#noiTim{view-transition-name:chon}.tabbar{view-transition-name:duoi}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-group(dau){background:#9277f5;overflow:hidden}
+::view-transition-old(dau),::view-transition-new(dau),::view-transition-old(chon),::view-transition-new(chon){height:auto;object-fit:none}
 #fDc{margin-top:10px}
 #fDc .dbtn{flex:0 0 auto;padding:9px 16px;background:#26124f;border-color:#26124f;color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-bottom:14px;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
@@ -157,7 +169,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.20.1</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.21.0</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -299,7 +311,15 @@ function dong(q,k){
 function veDs(ul,ds){ul.textContent='';ds.forEach(function(o){ul.appendChild(dong(o.q,o.k))});if(!ds.length)ul.appendChild(tao('li','trong','Không có quán nào khớp. Thử bỏ bớt một bộ lọc.'))}
 
 /* ---- Tab Tìm quán ---- */
+var cho=true;
+function choGiua(){document.body.classList.toggle('cho',!kieu&&!$('tabTim').hidden)}
 function veTim(){
+  var doi=cho!==!kieu;cho=!kieu;
+  if(!doi||!document.startViewTransition||$('tabTim').hidden||matchMedia('(prefers-reduced-motion:reduce)').matches){veTimNgay();return}
+  var v=document.startViewTransition(veTimNgay),bo=function(){};v.ready.catch(bo);v.finished.catch(bo);
+}
+function veTimNgay(){
+  choGiua();
   dien($('tKhu'),dem('Khu',Q).filter(function(o){return o[0]!==CHUA}),'Chọn quận');
   $('tKhu').classList.toggle('chon',kieu==='khu');$('gps').classList.toggle('chon',kieu==='gan');
   $('coKq').hidden=!kieu;if(!kieu)return;
@@ -365,7 +385,7 @@ $('dXoa').onclick=function(){$('tim').value='';$('dKhac').value='';OD.forEach(fu
 function ve(){veTim();veDanhSach()}
 function tab(t){
   ['Tim','Ds'].forEach(function(x){$('tab'+x).hidden=x!==t;$('n'+x).setAttribute('aria-selected',x===t)});
-  $('noiTim').hidden=t!=='Tim';document.querySelector('header').classList.toggle('tim',t==='Tim');window.scrollTo(0,0);try{localStorage.setItem('qa_tab',t)}catch(e){}
+  $('noiTim').hidden=t!=='Tim';document.querySelector('header').classList.toggle('tim',t==='Tim');choGiua();window.scrollTo(0,0);try{localStorage.setItem('qa_tab',t)}catch(e){}
 }
 $('nTim').onclick=function(){tab('Tim')};$('nDs').onclick=function(){tab('Ds')};
 
