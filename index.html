@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#9277f5">
+<meta name="theme-color" content="#26124f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Ăn Zì</title>
@@ -23,31 +23,31 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .foot{text-align:center;font-size:12px;color:var(--mute);margin:auto 0 0;padding-top:24px;line-height:1.9}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .wrap{flex:1 0 auto;width:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto;padding:14px 16px calc(84px + env(safe-area-inset-bottom))}
-header{background:#9277f5;color:#26124f;padding:12px 16px 14px}
+header{background:#26124f;color:#fff;padding:12px 16px 14px}
 header.tim{padding-bottom:18px}
-header :focus-visible{outline-color:#26124f}
+header :focus-visible{outline-color:#b9a6ff}
 header .top{display:flex;align-items:center;justify-content:space-between;max-width:480px;margin:0 auto}
 header h1{font:italic 800 17px/1.1 var(--sans);letter-spacing:-.01em;margin:0}
 #noiTim{max-width:480px;margin:12px auto 0}
 #noiTim .note{background:#fff;border-color:#fff;color:#26124f}
-#noiTim .save{background:#26124f;border:0;color:#fff;padding:15px;margin-top:10px}
-#noiTim .save:active{background:#3a1f73}
-#noiTim .chon{box-shadow:0 0 0 2px #9277f5,0 0 0 4px #26124f}
-#noiTim .sub{color:#26124f;margin:10px 0 0}
+#noiTim .save{background:#9277f5;border:0;color:#26124f;padding:15px;margin-top:10px}
+#noiTim .save:active{background:#a48df8}
+#noiTim .chon{box-shadow:0 0 0 2px #26124f,0 0 0 4px #9277f5}
+#noiTim .sub{color:#cfc3f2;margin:10px 0 0}
 /* Chưa chọn chỗ: khung chọn nằm giữa màn hình. Chọn xong thì trượt lên nhường chỗ cho danh sách. */
-body.cho{background:#9277f5}
+body.cho{background:#26124f}
 .cho header{flex:1 0 auto;display:flex;flex-direction:column}
 .cho header .top,.cho #noiTim{width:100%}
 .cho #noiTim{margin:auto}
 .cho #noiTim .sub{text-align:center}
 .cho .wrap{flex:none}
-.cho .foot{color:#26124f}
+.cho .foot{color:#cfc3f2}
 header{view-transition-name:dau}#noiTim{view-transition-name:chon}.tabbar{view-transition-name:duoi}
 ::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
-::view-transition-group(dau){background:#9277f5;overflow:hidden}
+::view-transition-group(dau){background:#26124f;overflow:hidden}
 ::view-transition-old(dau),::view-transition-new(dau),::view-transition-old(chon),::view-transition-new(chon){height:auto;object-fit:none}
 #fDc{margin-top:10px}
-#fDc .dbtn{flex:0 0 auto;padding:9px 16px;background:#26124f;border-color:#26124f;color:#fff}
+#fDc .dbtn{flex:0 0 auto;padding:9px 16px;background:#9277f5;border-color:#9277f5;color:#26124f}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-bottom:14px;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.card,#toast{animation:none!important}}
@@ -169,7 +169,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.21.1</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.22.0</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
