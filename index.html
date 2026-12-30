@@ -154,7 +154,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
   <section id="tabTim" role="tabpanel" aria-labelledby="nTim">
     <div class="card" id="coKq" hidden>
       <div class="tot"><span id="tDem" role="status"></span><button class="lnk" id="tXoa" hidden>Bỏ bộ lọc</button></div>
-      <div class="loc"><select id="tMon" aria-label="Món"></select><select id="tNen" aria-label="Quốc gia"></select><select id="tGia" aria-label="Mức giá"></select></div>
+      <div class="loc"><select id="tMon" aria-label="Món"></select><select id="tNen" aria-label="Ẩm thực"></select><select id="tGia" aria-label="Mức giá"></select></div>
       <button class="save" id="boc" style="margin-top:14px">Chọn giúp tôi một quán</button>
       <ul class="ds" id="tDs"></ul>
     </div>
@@ -162,7 +162,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
   <section id="tabDs" role="tabpanel" aria-labelledby="nDs" hidden>
     <div class="card">
       <input class="note" id="tim" type="search" placeholder="Tìm tên quán, món, địa chỉ" aria-label="Tìm trong danh sách" style="margin-bottom:8px">
-      <div class="loc"><select id="dKhu" aria-label="Quận"></select><select id="dPhuong" aria-label="Phường"></select><select id="dMon" aria-label="Món"></select><select id="dNen" aria-label="Quốc gia"></select><select id="dGia" aria-label="Mức giá"></select><select id="dKhac" aria-label="Tình trạng"></select></div>
+      <div class="loc"><select id="dKhu" aria-label="Quận"></select><select id="dPhuong" aria-label="Phường"></select><select id="dMon" aria-label="Món"></select><select id="dNen" aria-label="Ẩm thực"></select><select id="dGia" aria-label="Mức giá"></select><select id="dKhac" aria-label="Tình trạng"></select></div>
       <div class="row" style="margin-top:14px"><button class="dbtn" id="them">Thêm quán</button><button class="dbtn ghost" id="kiem">Kiểm tra giá</button></div>
     </div>
     <div class="card">
@@ -170,7 +170,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.22.2</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.22.3</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -266,7 +266,7 @@ function abc(a,b){return a.localeCompare(b,'vi')}
 
 /* ---- Bộ lọc dùng chung ---- */
 var LAY={Khu:function(q){return [q.khu||CHUA]},Phuong:function(q){return [q.phuong||CHUA]},Nen:function(q){return [q.nen||CHUA]},Gia:function(q){return [q.gia||CHUA]},Mon:function(q){var m=mon(q);return m.length?m:[CHUA]}};
-var TEN={Khu:'Quận',Phuong:'Phường',Nen:'Quốc gia',Mon:'Món',Gia:'Mức giá'};
+var TEN={Khu:'Quận',Phuong:'Phường',Nen:'Ẩm thực',Mon:'Món',Gia:'Mức giá'};
 function dien(el,ds,dau){
   var cu=el.value;el.textContent='';
   [['',dau]].concat(ds).forEach(function(o){var x=tao('option','',o[1]);x.value=o[0];el.appendChild(x)});
@@ -289,9 +289,9 @@ function locTheo(p,loai,goc){
 }
 // Hình nhỏ theo loại món. Xét từ trên xuống; loại món tự thêm cũng được nhận theo từ khóa.
 var HINH=[[/^mi y\b|\bpasta\b|\bspaghetti\b/,'🍝',2],[/\bbanh mi\b|\bsandwich\b/,'🥖',2],[/\bbanh xeo\b|\bbanh khot\b/,'🥞',2],[/\bbanh uot\b|\bbanh cuon\b/,'🌯',2],[/\bbanh canh\b|\bchao\b|\bsup\b|\bsoup\b/,'🥣',2],[/^pho\b/,'🍲',2],[/\bbanh da\b|\bbun\b|\bhu tieu\b|^mi\b|\bmien\b|\bramen\b|\budon\b/,'🍜',2],
-  [/\bcom tron\b|\bbibimbap\b/,'🍲',2],[/\bca ri\b|\bcurry\b/,'🍛',3],[/^com\b/,'🍚',2],[/\bxoi\b/,'🍙',2],[/\blau\b|\bhotpot\b/,'🫕',1],[/\bnuong\b|\bbbq\b/,'🍖',3],[/\bhap\b/,'♨️',3],[/\bsushi\b|\bsashimi\b/,'🍣',2],[/\bdim ?sum\b|\bha cao\b|\bsui cao\b|\bmandu\b/,'🥟',2],[/\bpizza\b/,'🍕',2],[/\bburger\b/,'🍔',2],[/\btaco\b|\bburrito\b/,'🌮',2],
+  [/\bcom tron\b|\bbibimbap\b/,'🍲',2],[/\bca ri\b|\bcurry\b/,'🍛',3],[/^com\b/,'🍚',2],[/\bxoi\b/,'🍙',2],[/\blau\b|\bhotpot\b/,'🫕',1],[/\bnuong\b|\bbbq\b/,'🍖',3],[/\bhap\b/,'♨️',3],[/\bsushi\b|\bsashimi\b/,'🍣',2],[/\bdim ?sum\b|\bha cao\b|\bsui cao\b|\bmandu\b/,'🥟',2],[/\bpizza\b/,'🍕',2],[/\bbrunch\b/,'🥐',2],[/\bbot chien\b/,'🍳',2],[/\bburger\b/,'🍔',2],[/\btaco\b|\bburrito\b/,'🌮',2],
   [/\bgoi\b|\bsalad\b/,'🥗',4],[/\ban vat\b/,'🍢',4],[/\bchay\b/,'🥬',1],[/\bche\b|\btrang mieng\b|\bkem\b/,'🍧',4],[/\bnhau\b|\bbia\b|\bbar\b/,'🍻',1],[/\bca phe\b|\bcafe\b|\bcoffee\b/,'☕',4],[/\btra sua\b|^tra\b/,'🧋',4],[/\bbanh\b/,'🍰',4],
-  [/\bcua\b|\bghe\b/,'🦀',3],[/\btom\b/,'🦐',3],[/\boc\b|\bhai san\b/,'🐚',3],[/\bbo\b|\bsteak\b/,'🥩',3],[/\bga\b/,'🍗',3],[/\bvit\b/,'🦆',3],[/\bheo\b/,'🥓',3],[/^ca\b/,'🐟',3],[/\btrung\b/,'🍳',3]];
+  [/\bcua\b|\bghe\b/,'🦀',3],[/\btom\b/,'🦐',3],[/\boc\b|\bhai san\b|\bmuc\b/,'🦑',3],[/\bbo\b|\bsteak\b/,'🐮',3],[/\bga\b/,'🐔',3],[/\bvit\b/,'🦆',3],[/\bheo\b/,'🐷',3],[/\bde\b/,'🐐',3],[/\bech\b/,'🐸',3],[/^ca\b/,'🐟',3],[/\btrung\b/,'🍳',3]];
 // Số cuối là thứ tự ưu tiên: 1 tính chất quán, 2 món có tinh bột, 3 món có đạm, 4 món khác.
 // Cùng mức thì lấy ngẫu nhiên, nhưng cố định theo quán để hình không nhảy mỗi lần vẽ lại.
 function hinh(q){
@@ -421,7 +421,7 @@ function tenDuong(q){
   // 5. Không có số nhà: chỉ tin phần đầu khi phía sau còn phường hoặc quận.
   return p.length&&!la(p[0])&&!LAU.test(p[0])&&(p.length>2||(p[1]&&CAP.test(p[1])))?p[0]:'';
 }
-var MUC=[['nen','Quốc gia'],['gia','Mức giá'],['mon','Loại món ăn'],['khu','Khu vực'],['ghiChu','Ghi chú (món ngon nên gọi)']];
+var MUC=[['nen','Ẩm thực'],['gia','Mức giá'],['mon','Loại món ăn'],['khu','Khu vực'],['ghiChu','Ghi chú (món ngon nên gọi)']];
 function veQuan(){
   var q=dang;$('hTen').textContent=q.ten;veSao($('hSao'),+q.diem||0,function(n){if(+q.diem)moSua('diem',n);else doi({diem:n})});
   $('hTin').textContent=[chuKm(xa(q,viTri)),coVt(q)?'':'Chưa có vị trí'].filter(Boolean).join(' · ');$('hTin').hidden=!$('hTin').textContent;
@@ -504,7 +504,7 @@ function moSua(k,gt){
   if(k==='ghiChu'){var g=oNhap('',q.ghiChu,{dai:4,goi:'Ví dụ: bún chả, nem cua bể'});f=function(){return {ghiChu:g.value.trim()}}}
   if(k==='diem'){var n=gt,h=tao('div','sao');$('sBox').appendChild(h);var vs=function(){veSao(h,n,function(i){n=i===n?0:i;vs()})};vs();$('sBox').appendChild(tao('p','sub','Đang chấm '+q.diem+' sao. Chạm lại sao đang chọn để bỏ điểm.'));f=function(){return {diem:n||''}}}
   if(k==='gia'){var lg=hopChon('radio',GIA.concat(['']),[q.gia||'']);f=function(){return {gia:lg()[0]||''}}}
-  if(k==='nen'){var ln=hopChon('radio',NEN.concat(q.nen&&NEN.indexOf(q.nen)<0?[q.nen]:[]).concat(['']),[q.nen||''],'Thêm quốc gia');f=function(){return {nen:ln()[0]||''}}}
+  if(k==='nen'){var ln=hopChon('radio',NEN.concat(q.nen&&NEN.indexOf(q.nen)<0?[q.nen]:[]).concat(['']),[q.nen||''],'Thêm ẩm thực');f=function(){return {nen:ln()[0]||''}}}
   if(k==='mon'){var co=mon(q),lm=hopChon('checkbox',MON.concat(co.filter(function(x){return MON.indexOf(x)<0})),co,'Thêm loại món');f=function(){return {mon:lm().join(', ')}}}
   if(k==='khu')f=suaKhu(q);
   sua=f;$('hopSua').showModal();$('hopSua').scrollTop=0;
