@@ -170,7 +170,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.22.4</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.22.5</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -549,7 +549,7 @@ function boQuan(q,k){
   Q=Q.filter(function(x){return x!==q});luuTam();ve();
   var tra=function(){if(Q.indexOf(q)<0)Q.push(q);luuTam();ve()},d={};d[k]=true;
   goi('kiemTra',[q.pid,d],function(){},function(t){tra();toast('Chưa xóa được '+q.ten+': '+t)});
-  toast('Đã xóa '+q.ten+' khỏi app.',function(){tra();goi('kiemTra',[q.pid,{}],function(m){Object.assign(q,m);luuTam()},function(t){toast(t)})});
+  toast('Đã xóa '+q.ten+' khỏi app.',function(){tra();goi('kiemTra',[q.pid,{lui:true}],function(m){Object.assign(q,m);luuTam()},function(t){toast(t)})});
 }
 
 /* ---- Kiểm tra giá lần lượt từng quán ---- */
