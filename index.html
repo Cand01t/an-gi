@@ -39,12 +39,15 @@ header h1{font:italic 800 17px/1.1 var(--sans);letter-spacing:-.01em;margin:0}
 body.cho{background:#26124f}
 .cho header{flex:1 0 auto;display:flex;flex-direction:column}
 .cho header .top,.cho #noiTim{width:100%}
-.cho #noiTim{margin:auto}
+.cho header .top{margin:auto auto 0;justify-content:center}
+.cho h1{font-size:64px}
+.cho #noiTim{margin:28px auto auto}
 .cho #noiTim .sub{text-align:center}
 .cho .wrap{flex:none}
 .cho .foot{color:#cfc3f2}
-header{view-transition-name:dau}#noiTim{view-transition-name:chon}.tabbar{view-transition-name:duoi}
+header{view-transition-name:dau}header h1{view-transition-name:ten}#noiTim{view-transition-name:chon}.tabbar{view-transition-name:duoi}
 ::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(ten),::view-transition-new(ten){width:100%;height:100%;object-fit:contain}
 ::view-transition-group(dau){background:#26124f;overflow:hidden}
 ::view-transition-old(dau),::view-transition-new(dau),::view-transition-old(chon),::view-transition-new(chon){height:auto;object-fit:none}
 #fDc{margin-top:10px}
@@ -170,7 +173,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.22.5</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.22.6</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
