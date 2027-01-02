@@ -127,7 +127,8 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
 .moi{border:1px dashed color-mix(in srgb,var(--btn) 55%,var(--line));background:transparent;color:var(--pri);border-radius:999px;padding:6px 12px;font:600 13px/1.45 var(--sans)}
 .nhapmoi{margin-top:8px}
 .nhapmoi .dbtn{flex:0 0 auto;padding:9px 16px}
-.luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.luoi .dbtn b,.luoi .dbtn small{display:block}.luoi .dbtn b{font-weight:inherit}.luoi .dbtn small{font:500 12px/1.4 var(--sans)}
+.luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
 .luoi .dbtn,.rong{min-height:46px;font-size:13.5px}
 .rong{width:100%;margin-top:8px}
 .trung{background:var(--field)!important;border-color:var(--line)!important;color:var(--ink)!important}
@@ -174,7 +175,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
       <ul class="ds" id="dDs"></ul>
     </div>
   </section>
-  <footer class="foot">Đặng Đăng Trường · v1.22.7</footer>
+  <footer class="foot">Đặng Đăng Trường · v1.23.0</footer>
 </main>
 
 <nav class="tabbar" role="tablist">
@@ -203,7 +204,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:6px
 <dialog id="hopKiem" aria-labelledby="kTen"><div class="hop">
   <p class="sub" id="kDem" role="status" style="margin:0 0 4px"></p><h2 id="kTen"></h2><p class="sub" id="kTin"></p>
   <a class="save" id="kLink" target="_blank" rel="noopener">Mở Google Maps</a>
-  <p class="sub" style="margin:14px 0 0">Xem xong quay lại đây, chọn mức giá:</p>
+  <p class="sub" style="margin:14px 0 0">Xem xong quay lại đây, chọn mức giá cho một người:</p>
   <div class="luoi" id="kGia"></div>
   <button class="dbtn trung rong" id="kKhong">Còn mở, không rõ giá</button>
   <button class="dbtn ghost xoa rong" id="kDong" style="margin-top:8px">Đã đóng cửa vĩnh viễn</button>
@@ -270,6 +271,9 @@ function abc(a,b){return a.localeCompare(b,'vi')}
 
 /* ---- Bộ lọc dùng chung ---- */
 var LAY={Khu:function(q){return [q.khu||CHUA]},Phuong:function(q){return [q.phuong||CHUA]},Nen:function(q){return [q.nen||CHUA]},Gia:function(q){return [q.gia||CHUA]},Mon:function(q){var m=mon(q);return m.length?m:[CHUA]}};
+// Giá một người cho từng mức; tên mức do máy chủ gửi về.
+var KHOANG={'Bình dân':'dưới 80k','Trung bình':'80–180k','Trung bình cao':'180–370k','Cao':'trên 370k'};
+function tenGia(x){return KHOANG[x]?x+' · '+KHOANG[x]:x}
 var TEN={Khu:'Quận',Phuong:'Phường',Nen:'Ẩm thực',Mon:'Món',Gia:'Mức giá'};
 function dien(el,ds,dau){
   var cu=el.value;el.textContent='';
@@ -279,7 +283,7 @@ function dien(el,ds,dau){
 function dem(loai,ds){
   var m={};ds.forEach(function(q){LAY[loai](q).forEach(function(k){m[k]=(m[k]||0)+1})});
   var thu=loai==='Gia'?function(a,b){return GIA.indexOf(a)-GIA.indexOf(b)}:function(a,b){return m[b]-m[a]||abc(a,b)};
-  return Object.keys(m).sort(function(a,b){return (a===CHUA)-(b===CHUA)||thu(a,b)}).map(function(k){return [k,k+' ('+m[k]+')']});
+  return Object.keys(m).sort(function(a,b){return (a===CHUA)-(b===CHUA)||thu(a,b)}).map(function(k){return [k,(loai==='Gia'?tenGia(k):k)+' ('+m[k]+')']});
 }
 // Lọc theo các ô tiền tố p; số trong mỗi ô tính theo các bộ lọc còn lại.
 function locTheo(p,loai,goc){
@@ -432,7 +436,7 @@ function veQuan(){
   $('hLink').href=q.link;$('eDi').checked=!!q.daDi;$('hDiChu').textContent=q.daDi?'Rồi':'Chưa';
   var h=$('hTt');h.textContent='';
   MUC.forEach(function(m){
-    var k=m[0],b=tao('button','muc'),t=tao('span'),v=k==='khu'?[q.khu,tenDuong(q)].filter(Boolean).join(' · '):q[k];
+    var k=m[0],b=tao('button','muc'),t=tao('span'),v=k==='khu'?[q.khu,tenDuong(q)].filter(Boolean).join(' · '):k==='gia'&&KHOANG[q.gia]?tenGia(q.gia)+'/người':q[k];
     b.type='button';b.dataset.sua=k;t.appendChild(tao('small','',m[1]));
     if(k==='mon'&&v){var c=tao('span','the');mon(q).forEach(function(x){c.appendChild(tao('i','',x))});t.appendChild(c)}
     else t.appendChild(tao('b',v?'':'chua',v||'Chưa có'));
@@ -479,7 +483,7 @@ $('luu').onclick=function(){
 };
 
 /* ---- Hộp sửa từng mục: Hủy thì không đổi gì ---- */
-function theChon(h,loai,x,chon){var l=tao('label'),i=tao('input');i.type=loai;i.name='sChon';i.value=x;i.checked=chon;l.appendChild(i);l.appendChild(tao('span','',x||'Chưa rõ'));h.appendChild(l)}
+function theChon(h,loai,x,chon){var l=tao('label'),i=tao('input');i.type=loai;i.name='sChon';i.value=x;i.checked=chon;l.appendChild(i);l.appendChild(tao('span','',tenGia(x)||'Chưa rõ'));h.appendChild(l)}
 function oNhap(nhan,gt,o){
   o=o||{};var l=tao('label','fld'),i=tao(o.dai?'textarea':'input','note');if(nhan)l.appendChild(tao('span','',nhan));
   i.value=gt||'';if(o.dai)i.rows=o.dai;if(o.goi)i.placeholder=o.goi;if(o.ds)i.setAttribute('list',o.ds);l.appendChild(i);$('sBox').appendChild(l);return i;
@@ -562,7 +566,7 @@ function hienKiem(){
   if(vt>=hang.length){$('hopKiem').close();return}
   var q=hang[vt];$('kDem').textContent='Quán '+(vt+1)+' trong '+hang.length;$('kTen').textContent=q.ten;
   $('kTin').textContent=[q.nen,q.diaChi].filter(Boolean).join(' · ');$('kLink').href=q.link;$('kLui').disabled=!vt;
-  var g=$('kGia');g.textContent='';GIA.forEach(function(x){var b=tao('button','dbtn trung'+(q.gia===x?' chinh':''),x);b.onclick=function(){ghiKiem({gia:x})};g.appendChild(b)});
+  var g=$('kGia');g.textContent='';GIA.forEach(function(x){var b=tao('button','dbtn trung'+(q.gia===x?' chinh':''),'');b.appendChild(tao('b','',x));if(KHOANG[x])b.appendChild(tao('small','',KHOANG[x]));b.onclick=function(){ghiKiem({gia:x})};g.appendChild(b)});
 }
 function ghiKiem(d){
   // Sang quán kế ngay, lưu ở nền; lỗi thì trả lại như cũ và báo tên quán.
